@@ -20,6 +20,8 @@ import NabhBadge from './components/NabhBadge';
 import ScansPage from './pages/ScansPage';
 import BlogPage from './pages/BlogPage';
 import CaseStudiesPage from './pages/CaseStudiesPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsAndConditionsPage from './pages/TermsAndConditionsPage';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,6 +69,8 @@ function App() {
           <Route path="/services/scans" element={<ScansPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/case-studies" element={<CaseStudiesPage />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms-and-conditions" element={<TermsAndConditionsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

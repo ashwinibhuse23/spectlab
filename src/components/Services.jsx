@@ -18,13 +18,7 @@ const mainServices = [
     link: '/services',
     state: { targetTab: 'nuclear' }
   },
-  {
-    name: 'Therapy',
-    desc: 'Targeted radionuclide therapies delivering precision treatment directly to cellular targets with minimal side effects.',
-    img: '/therapy.png',
-    link: '/services',
-    state: { targetTab: 'therapy' }
-  }
+ 
 ];
 
 export default function Services() {
@@ -47,7 +41,7 @@ export default function Services() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {mainServices.map((service, i) => (
             <motion.div
               key={service.name}
@@ -55,7 +49,7 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="group relative overflow-hidden rounded-[24px] h-[280px] sm:h-[320px] lg:h-[350px] shadow-lg shadow-[#0e1a6b]/5 hover:shadow-2xl hover:shadow-[#0e1a6b]/20 hover:-translate-y-1.5 transition-all duration-500"
+              className="group relative overflow-hidden rounded-[24px] h-[310px] sm:h-[350px] lg:h-[390px] shadow-lg shadow-[#0e1a6b]/5 hover:shadow-2xl hover:shadow-[#0e1a6b]/20 hover:-translate-y-1.5 transition-all duration-500"
             >
               {/* Full Background Image */}
               <img

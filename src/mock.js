@@ -125,7 +125,9 @@ export const bookingTestsList = [
   'FLUORODOPA',
   'PENTIXAFOR PET SCAN',
   'TRIVEHXEXIN',
-  'EXENDIN'
+  'EXENDIN',
+  'PET-CT IMAGING (FDG)',
+  'PET-CT Imaging Procedure (FDG)'
 ];
 
 export const services = bookingTestsList.map(name => ({

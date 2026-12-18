@@ -117,9 +117,8 @@ export default function Footer() {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-white/50 text-sm">© {new Date().getFullYear()} SPECT LAB. All rights reserved.</p>
           <div className="flex items-center gap-6 text-sm text-white/60">
-            <a href="#" className="hover:text-[#3b7a24]">Privacy Policy</a>
-            <a href="#" className="hover:text-[#3b7a24]">Terms</a>
-            <a href="#" className="hover:text-[#3b7a24]">Cookies</a>
+            <Link to="/privacy-policy" className="hover:text-[#3b7a24] transition-colors">Privacy Policy</Link>
+            <Link to="/terms-and-conditions" className="hover:text-[#3b7a24] transition-colors">Terms &amp; Conditions</Link>
           </div>
         </div>
       </div>

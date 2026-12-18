@@ -474,7 +474,7 @@ export default function AboutPage() {
                     Kiran Ayre
                   </h3>
                   <p className="text-[#3b7a24] font-semibold text-[12px] leading-snug mb-3">
-                   CEO, Strategic Business Leader<br />25+ Years of Industry Experience
+                   CEO, Strategic Business Leader<br />25+ Years of  Experience
                   </p>
                   <div className="flex items-center gap-2 mb-3 pb-3 border-b border-[#0e1a6b]/08">
                     <div className="w-7 h-7 rounded-lg bg-[#f3f4fb] flex items-center justify-center shrink-0">
@@ -487,7 +487,7 @@ export default function AboutPage() {
                   <ul className="space-y-1.5">
                     {[
                       'Sales Leadership & Business Development',
-                      'Telecom, DTH & Consumer Electronics Specialist',
+                      'Telecom, DTH & Consumer Durables',
                       'Channel Sales & Distribution Management',
                       'Revenue Growth & Market Expansion',
                       'Team Building & Performance Leadership',

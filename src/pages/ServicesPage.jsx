@@ -12,7 +12,7 @@ const nuclearServices = [
   {
     title: 'THYROID SCAN',
     description: 'Assessment of thyroid function, nodules, and conditions like hyperthyroidism.',
-    image: '/services/Thyroid Scans_result.png',
+    
     link: '/services/scans#thyroid-scan',
   },
   {
@@ -268,7 +268,7 @@ function ServiceCard({ service, index, isHighlighted }) {
       id={cardId}
       className={`bg-white rounded-2xl shadow-sm hover:shadow-xl border transition-all duration-500
                  group cursor-pointer overflow-hidden
-                 flex flex-col h-[410px] w-full will-change-transform ${
+                 flex flex-col h-[245px] w-full will-change-transform ${
                    isHighlighted ? 'border-[#3b7a24] ring-4 ring-[#3b7a24]/30 shadow-2xl scale-[1.02]' : 'border-slate-100'
                  }`}
       style={{
@@ -299,49 +299,28 @@ function ServiceCard({ service, index, isHighlighted }) {
         obs.observe(el);
       }}
     >
-      {/* Image */}
-      <div className="relative h-[190px] overflow-hidden bg-slate-100 flex-shrink-0 w-full">
-        <img
-          src={encodeURI(process.env.PUBLIC_URL + service.image)}
-          alt={service.title}
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-          onError={(e) => {
-            e.target.onerror = null;
-            e.target.src =
-              'https://images.unsplash.com/photo-1559757175-5700dde675bc?w=400&h=200&fit=crop';
-          }}
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-t from-[#0b1559]/60 via-transparent to-transparent
-                     opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        />
-      </div>
-
       {/* Body */}
-      <div className="p-5 flex flex-col flex-1 justify-between">
+      <div className="p-6 flex flex-col flex-1 justify-between">
         <div>
           <h3
-            className="font-display font-extrabold text-[#0b1559] text-[13.5px] tracking-wider
-                       uppercase mb-2 group-hover:text-[#3b7a24] transition-colors duration-300
-                       leading-tight min-h-[40px] flex items-center line-clamp-2"
-            style={{ fontWeight: 650 }}
+            className="font-display font-extrabold text-[#0b1559] text-[18px] tracking-wider
+                       uppercase mb-2.5 group-hover:text-[#3b7a24] transition-colors duration-300
+                       leading-tight min-h-[48px] flex items-center line-clamp-2"
           >
             {service.title}
           </h3>
-          <p className="text-[#0b1559]/65 text-[13.5px] leading-relaxed line-clamp-3 overflow-hidden text-ellipsis">
+          <p className="text-[#0b1559]/65 text-[16px] leading-relaxed line-clamp-3 overflow-hidden text-ellipsis">
             {service.description}
           </p>
         </div>
         <Link
           to={service.link || '/contact'}
           className="inline-flex items-center gap-1.5 text-[#3b7a24] font-display font-bold
-                     text-[12.5px] hover:text-[#0b1559] transition-colors pt-2 mt-auto w-fit group/btn"
+                     text-[14px] hover:text-[#0b1559] transition-colors pt-3 mt-auto w-fit group/btn"
         >
           Learn More
           <ArrowRight
-            className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1"
+            className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1"
           />
         </Link>
       </div>

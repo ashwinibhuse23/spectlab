@@ -174,7 +174,7 @@ app.post(['/api/contact', '/contact'], async (req, res) => {
 // 2. Appointment Form Endpoint
 app.post(['/api/appointment', '/appointment'], async (req, res) => {
   try {
-    const { name, email, phone, date, time, tests, message, chargeType } = req.body;
+    const { name, email, phone, date, time, preferredTime, scanDuration, tests, message, chargeType } = req.body;
 
     if (!name || !email || !phone) {
       return res.status(400).json({ error: 'Name, email, and phone number are required.' });
@@ -189,7 +189,8 @@ app.post(['/api/appointment', '/appointment'], async (req, res) => {
         <tr><td class="label">Email:</td><td class="value"><a href="mailto:${email}" style="color: #3b7a24;">${email}</a></td></tr>
         <tr><td class="label">Phone:</td><td class="value"><a href="tel:${phone}" style="color: #3b7a24;">${phone}</a></td></tr>
         <tr><td class="label">Preferred Date:</td><td class="value"><strong>${date || 'Not specified'}</strong></td></tr>
-        <tr><td class="label">Preferred Time:</td><td class="value">${time || 'Standard Working Hours'}</td></tr>
+        <tr><td class="label">Preferred Time:</td><td class="value"><strong>${preferredTime || time || 'Standard Working Hours'}</strong></td></tr>
+        ${scanDuration ? `<tr><td class="label">Scan Duration:</td><td class="value">${scanDuration}</td></tr>` : ''}
         <tr><td class="label">Requested Test/Scan:</td><td class="value"><span style="color: #3b7a24; font-weight: bold;">${tests || 'General Consultation'}</span></td></tr>
         ${chargeType ? `<tr><td class="label">Booking Type:</td><td class="value">${chargeType}</td></tr>` : ''}
       </table>

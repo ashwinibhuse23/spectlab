@@ -154,7 +154,7 @@ const testTimings = {
   'Neurology Brain PET': '3–4 Hrs',
 
   // #36 GA 68 Dota Scan (By Appointment)
-  'GA 68 Dota Scan (By Appointment)': 'By Appointment (3 Hrs)',
+  'GA 68 Dota Scan (By Appointment)': 'By Appointment (3 Hrs) — Call +91 95270 70000 for confirmation',
   'Ga68 DOTA PET CT Scan': 'By Appointment (3 Hrs)',
   'Gallium-68 OCTREOTIDE /DOTA/SOMATOSTATIN Scan': 'By Appointment (3 Hrs)',
 
@@ -483,9 +483,9 @@ const testPrices = {
   'RADIO-IODINE ABLATION 12 mci': { regular: 12000, extra: 12000, skip: 16000 },
   'RADIO-IODINE ABLATION 15 mci': { regular: 12000, extra: 12000, skip: 16000 },
 
-  // #5 RADIO-IODINE ABLATION 100 mCi: 55,000
-  'RADIO-IODINE ABLATION 100 mCi': { regular: 55000, extra: 55000, skip: 65000 },
-  'RADIO-IODINE ABLATION 100 mci': { regular: 55000, extra: 55000, skip: 65000 },
+  // #5 RADIO-IODINE ABLATION 100 mCi: 50,000
+  'RADIO-IODINE ABLATION 100 mCi': { regular: 50000, extra: 50000, skip: 65000 },
+  'RADIO-IODINE ABLATION 100 mci': { regular: 50000, extra: 50000, skip: 65000 },
 
   // #6 THALLIUM SCAN: 14,000
   'THALLIUM SCAN': { regular: 14000, extra: 14000, skip: 19000 },
@@ -689,7 +689,6 @@ export default function AppointmentPage() {
   const [form, setForm] = useState({
     name: '', email: '', phone: '', date: '', time: '', Tests: '', chargeType: '', message: '', agree: false,
   });
-  const [skipPriceRevealed, setSkipPriceRevealed] = useState(false);
   const [chargeType, setChargeType] = useState('');
   const [done, setDone] = useState(false);
   const [showPolicy, setShowPolicy] = useState(false);
@@ -704,10 +703,23 @@ export default function AppointmentPage() {
   const [tests, setTests] = useState("");
   const [date, setDate] = useState("");
   const [testTime, setTestTime] = useState("");
+  const [preferredTime, setPreferredTime] = useState("");
   const [textMessage, setTextMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState({ type: '', text: '' });
   const [errors, setErrors] = useState({});
+
+  const morningOnlyTests = ['PET-CT IMAGING (FDG)', 'PET-CT Imaging Procedure (FDG)'];
+  const isMorningOnlyTest = morningOnlyTests.includes(tests || form.Tests);
+  const availableTimeSlots = isMorningOnlyTest
+    ? ['07:00 AM', '07:30 AM', '08:00 AM', '08:30 AM', '09:00 AM', '09:30 AM', '10:00 AM']
+    : [
+        '07:00 AM', '07:30 AM', '08:00 AM', '08:30 AM', '09:00 AM', '09:30 AM',
+        '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
+        '01:00 PM', '01:30 PM', '02:00 PM', '02:30 PM', '03:00 PM', '03:30 PM',
+        '04:00 PM', '04:30 PM', '05:00 PM', '05:30 PM', '06:00 PM', '06:30 PM',
+        '07:00 PM',
+      ];
 
   const validateField = (field, val) => {
     let err = '';
@@ -728,6 +740,12 @@ export default function AppointmentPage() {
       if (!val) err = 'Please select a test.';
     } else if (field === 'date') {
       if (!val) err = 'Please select an appointment date.';
+    } else if (field === 'preferredTime') {
+      if (!val) {
+        err = isMorningOnlyTest
+          ? 'Please select a preferred time (7:00 AM – 10:00 AM).'
+          : 'Please select a preferred time (7:00 AM – 7:00 PM).';
+      }
     }
     return err;
   };
@@ -740,6 +758,7 @@ export default function AppointmentPage() {
     const phoneErr = validateField('phone', phone);
     const testsErr = validateField('tests', tests || form.Tests);
     const dateErr = validateField('date', date);
+    const preferredTimeErr = validateField('preferredTime', preferredTime);
 
     let agreeErr = '';
     if (!form.agree) {
@@ -752,6 +771,7 @@ export default function AppointmentPage() {
     if (phoneErr) newErrors.phone = phoneErr;
     if (testsErr) newErrors.tests = testsErr;
     if (dateErr) newErrors.date = dateErr;
+    if (preferredTimeErr) newErrors.preferredTime = preferredTimeErr;
     if (agreeErr) newErrors.agree = agreeErr;
 
     setErrors(newErrors);
@@ -769,10 +789,12 @@ export default function AppointmentPage() {
         email,
         phone,
         date,
-        time: testTime || form.time,
+        time: preferredTime || testTime || form.time,
+        preferredTime,
+        scanDuration: testTime || form.time,
         tests: tests || form.Tests,
         message: textMessage,
-        chargeType: form.chargeType === 'skip' ? 'Skip the Queue' : form.chargeType === 'extra' ? 'Regular' : (form.chargeType || chargeType),
+        chargeType: form.chargeType ? 'Regular' : (chargeType ? 'Regular' : ''),
       });
 
       if (result.success) {
@@ -789,7 +811,7 @@ export default function AppointmentPage() {
     }
 
     const phoneNumber = "9527070000"; // Optimized for wa.me
-    const message = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nTests: ${tests || form.Tests}\nDate: ${date}\nTime: ${testTime || form.time}\nMessage: ${textMessage}`;
+    const message = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nSelected Test: ${tests || form.Tests}\nDate: ${date}\nPreferred Time: ${preferredTime}\nScan Duration: ${testTime || form.time}\nMessage: ${textMessage}`;
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
     window.open(whatsappUrl, '_blank');
@@ -865,7 +887,7 @@ export default function AppointmentPage() {
                   { img: '/SameDay.png', t: 'Same-Day Diagnostics', d: 'Imaging and lab work scheduled in one visit.' },
                   { img: '/Standalone.png', t: 'Standalone Diagnostic Center', d: 'Advanced diagnostic and imaging services under one roof.' },
                   { img: '/nabhlogo.png', t: 'National Accreditation Board for Hospitals & Healthcare Providers (NABH)', d: 'NABH accredited for quality, safety, and patient-centered care.' },
-                  { img: '/fusion.png', t: 'Fusion PET MRI', d: 'Combines PET and MRI technologies for precise and comprehensive diagnosis.' },
+
                 ].map(({ img, t, d }) => (
                   <li key={t} className="flex gap-4 items-center bg-[#f8f7fd] p-3.5 rounded-2xl border border-slate-100 hover:border-[#3b7a24]/30 hover:shadow-md transition-all duration-300 group">
                     <span className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-white flex items-center justify-center p-2 border border-slate-200/60 shadow-xs group-hover:scale-105 transition-transform duration-300">
@@ -922,9 +944,8 @@ export default function AppointmentPage() {
                     }}
                     onBlur={() => setErrors(prev => ({ ...prev, name: validateField('name', name) }))}
                     placeholder="Full Name *"
-                    className={`w-full bg-[#f3f1fb] rounded-full pl-10 pr-4 py-3 outline-none text-xs transition-all ${
-                      errors.name ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
-                    }`}
+                    className={`w-full bg-[#f3f1fb] rounded-full pl-10 pr-4 py-3 outline-none text-xs transition-all ${errors.name ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
+                      }`}
                   />
                 </div>
                 {errors.name && <span className="text-red-500 text-[11px] ml-4 mt-1 block font-medium">{errors.name}</span>}
@@ -944,9 +965,8 @@ export default function AppointmentPage() {
                     onBlur={() => setErrors(prev => ({ ...prev, email: validateField('email', email) }))}
                     placeholder="Email Address *"
                     aria-required="true"
-                    className={`w-full bg-[#f3f1fb] rounded-full pl-10 pr-4 py-3 outline-none text-xs transition-all ${
-                      errors.email ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
-                    }`}
+                    className={`w-full bg-[#f3f1fb] rounded-full pl-10 pr-4 py-3 outline-none text-xs transition-all ${errors.email ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
+                      }`}
                   />
                 </div>
                 {errors.email && <span className="text-red-500 text-[11px] ml-4 mt-1 block font-medium">{errors.email}</span>}
@@ -969,9 +989,8 @@ export default function AppointmentPage() {
                     }}
                     onBlur={() => setErrors(prev => ({ ...prev, phone: validateField('phone', phone) }))}
                     placeholder="Phone (10-digit mobile) *"
-                    className={`w-full bg-[#f3f1fb] rounded-full pl-10 pr-4 py-3 outline-none text-xs transition-all ${
-                      errors.phone ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
-                    }`}
+                    className={`w-full bg-[#f3f1fb] rounded-full pl-10 pr-4 py-3 outline-none text-xs transition-all ${errors.phone ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
+                      }`}
                   />
                 </div>
                 {errors.phone && <span className="text-red-500 text-[11px] ml-4 mt-1 block font-medium">{errors.phone}</span>}
@@ -984,16 +1003,22 @@ export default function AppointmentPage() {
                     onChange={(e) => {
                       const selectedTest = e.target.value;
                       const timing = getTestTiming(selectedTest);
-                      setForm({ ...form, Tests: selectedTest, time: timing, chargeType: '' });
+                      setForm({ ...form, Tests: selectedTest, time: timing, chargeType: selectedTest ? 'extra' : '' });
                       setTests(selectedTest);
                       setTestTime(timing);
-                      setSkipPriceRevealed(false);
+                      setChargeType(selectedTest ? 'extra' : '');
+                      if (
+                        morningOnlyTests.includes(selectedTest) &&
+                        preferredTime &&
+                        !['07:00 AM', '07:30 AM', '08:00 AM', '08:30 AM', '09:00 AM', '09:30 AM', '10:00 AM'].includes(preferredTime)
+                      ) {
+                        setPreferredTime('');
+                      }
                       if (errors.tests) setErrors(prev => ({ ...prev, tests: validateField('tests', selectedTest) }));
                     }}
                     onBlur={() => setErrors(prev => ({ ...prev, tests: validateField('tests', tests || form.Tests) }))}
-                    className={`appearance-none w-full bg-[#f3f1fb] rounded-full px-4 py-3 outline-none text-xs text-[#0e1a6b] font-medium transition-all ${
-                      errors.tests ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
-                    }`}
+                    className={`appearance-none w-full bg-[#f3f1fb] rounded-full px-4 py-3 outline-none text-xs text-[#0e1a6b] font-medium transition-all ${errors.tests ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
+                      }`}
                   >
                     <option value="">Select Test *</option>
                     {bookingTestsList.map((name) => (
@@ -1023,9 +1048,8 @@ export default function AppointmentPage() {
                       if (errors.date) setErrors(prev => ({ ...prev, date: validateField('date', val) }));
                     }}
                     onBlur={() => setErrors(prev => ({ ...prev, date: validateField('date', date) }))}
-                    className={`w-full bg-[#f3f1fb] rounded-full pl-10 pr-4 py-3 outline-none text-xs transition-all ${
-                      errors.date ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
-                    }`}
+                    className={`w-full bg-[#f3f1fb] rounded-full pl-10 pr-4 py-3 outline-none text-xs transition-all ${errors.date ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
+                      }`}
                   />
                 </div>
                 {errors.date && <span className="text-red-500 text-[11px] ml-4 mt-1 block font-medium">{errors.date}</span>}
@@ -1043,88 +1067,84 @@ export default function AppointmentPage() {
               </div>
             </div>
 
-            {/* ── Charging Options ── */}
-            {(form.Tests || tests) && (
-              <div className="mb-5">
-                <label className="font-display font-semibold text-navy text-sm mb-3 block">Select Charge Type *</label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setChargeType('extra');
-                      setForm({ ...form, chargeType: 'extra' });
-                    }}
-                    className={`flex flex-col items-center justify-center p-3 rounded-xl border transition-all duration-200 ${form.chargeType === 'extra' ? 'border-[#3b7a24] bg-white ring-1 ring-[#3b7a24] shadow-sm' : 'border-slate-200 bg-[#f3f1fb] hover:border-[#3b7a24]/40 hover:bg-white'}`}
-                  >
-                    <span className={`font-display font-bold text-sm mb-1 ${form.chargeType === 'extra' ? 'text-[#0e1a6b]' : 'text-navy/70'}`}>Regular</span>
-                    <span className={`font-bold ${form.chargeType === 'extra' ? 'text-[#3b7a24]' : 'text-navy'}`}>₹{getTestPrice(form.Tests || tests).extra.toLocaleString()}</span>
-                  </button>
+            {/* Row 4: Preferred Appointment Time (7:00 AM – 7:00 PM) */}
+            <div className="mb-4">
+              <div className="relative">
+                <Clock className="w-3.5 h-3.5 absolute left-4 top-1/2 -translate-y-1/2 text-navy/40 pointer-events-none" />
+                <select
+                  value={preferredTime}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setPreferredTime(val);
+                    if (errors.preferredTime) setErrors(prev => ({ ...prev, preferredTime: validateField('preferredTime', val) }));
+                  }}
+                  onBlur={() => setErrors(prev => ({ ...prev, preferredTime: validateField('preferredTime', preferredTime) }))}
+                  className={`appearance-none w-full bg-[#f3f1fb] rounded-full pl-10 pr-10 py-3 outline-none text-xs font-medium transition-all ${
+                    preferredTime ? 'text-[#0e1a6b]' : 'text-navy/50'
+                  } ${
+                    errors.preferredTime ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
+                  }`}
+                >
+                  <option value="">
+                    {isMorningOnlyTest
+                      ? 'Select Preferred Time (7:00 AM – 10:00 AM) *'
+                      : 'Select Preferred Time (7:00 AM – 7:00 PM) *'}
+                  </option>
+                  {availableTimeSlots.map((slot) => (
+                    <option key={slot} value={slot}>
+                      {slot}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown className="w-3.5 h-3.5 absolute right-4 top-1/2 -translate-y-1/2 text-navy/40 pointer-events-none" />
+              </div>
+              {errors.preferredTime && <span className="text-red-500 text-[11px] ml-4 mt-1 block font-medium">{errors.preferredTime}</span>}
+            </div>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setChargeType('skip');
-                      setForm({ ...form, chargeType: 'skip' });
-                      setSkipPriceRevealed(true);
-                    }}
-                    className={`flex flex-col items-center justify-center p-3 rounded-xl border transition-all duration-200 ${chargeType === 'skip' || form.chargeType === 'skip' ? 'border-[#3b7a24] bg-white ring-1 ring-[#3b7a24] shadow-sm' : 'border-slate-200 bg-[#f3f1fb] hover:border-[#3b7a24]/40 hover:bg-white'}`}
-                  >
-                    <span className={`font-display font-bold text-sm mb-1 ${chargeType === 'skip' || form.chargeType === 'skip' ? 'text-[#0e1a6b]' : 'text-navy/70'}`}>Skip the Queue</span>
-                    <span className={`font-bold transition-all ${skipPriceRevealed ? (form.chargeType === 'skip' || chargeType === 'skip' ? 'text-[#3b7a24]' : 'text-navy') : 'text-navy/40 text-[11px] uppercase tracking-wider'}`}>
-                      {skipPriceRevealed ? `₹${getTestPrice(form.Tests || tests).skip.toLocaleString()}` : 'Click to reveal'}
-                    </span>
-                  </button>
-                </div>
+            {(tests || form.Tests) === 'GA 68 Dota Scan (By Appointment)' && (
+              <div className="mb-4 flex items-center gap-3 rounded-xl border border-[#3b7a24]/30 bg-[#f4fbf1] px-4 py-3 text-xs text-[#0e1a6b]">
+                <PhoneIcon className="w-4 h-4 text-[#3b7a24] shrink-0" />
+                <span>
+                  For <strong>GA 68 Dota Scan (By Appointment)</strong> confirmation, please call on{' '}
+                  <a href="tel:+919527070000" className="font-bold text-[#3b7a24] underline underline-offset-2">
+                    +91 95270 70000
+                  </a>.
+                </span>
               </div>
             )}
-            {form.chargeType && (
-              <div className="mt-3 flex items-center gap-3 rounded-xl border border-[#dbe7ff] bg-[#f8fbff] px-4 py-3 shadow-sm transition-all">
 
-                {/* Icon */}
-                <div
-                  className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0
-      ${form.chargeType === "skip"
-                      ? "bg-green-100 text-green-600"
-                      : "bg-blue-100 text-blue-600"
-                    }`}
-                >
-                  <span className="text-lg">
-                    {form.chargeType === "skip"
-                      ? "⚡"
-                      : "🕕"}
-                  </span>
-                </div>
+            {/* ── Standard Test Fee & Report Delivery Card ── */}
+            {(form.Tests || tests) && (
+              <div className="mb-4 rounded-2xl border border-[#3b7a24]/25 bg-gradient-to-r from-[#f4fbf1] via-white to-[#f8fbff] px-4 py-3.5 sm:px-5 sm:py-4 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-start sm:items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-[#3b7a24]/10 text-[#3b7a24] flex items-center justify-center shrink-0">
+                      <BadgeCheck className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-display font-bold text-[#0e1a6b] text-sm">
+                          Standard Test Fee
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-[#3b7a24]/10 text-[#3b7a24] font-display font-bold text-[10px] uppercase tracking-wider">
+                          Regular
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-navy/70">
+                        <span className="font-semibold text-navy">Report Delivery:</span> Same day between{' '}
+                        <span className="font-semibold text-[#0e1a6b]">6:00 PM – 7:00 PM</span>.
+                      </p>
+                    </div>
+                  </div>
 
-                {/* Text */}
-                <div className="flex-1 leading-tight">
-                  <h4 className="text-[15px] font-semibold text-[#0e1a6b]">
-                    {form.chargeType === "skip"
-                      ? "Skip the Queue"
-                      : "Regular"}
-                  </h4>
-
-                  <p className="mt-1 text-[13px] text-gray-600">
-                    {form.chargeType === "skip" && (
-                      <>
-                        <span className="font-semibold text-gray-800">
-                          Scan Report:
-                        </span>{" "}
-                        Available immediately after the scan.
-                      </>
-                    )}
-
-                    {form.chargeType === "extra" && (
-                      <>
-                        <span className="font-semibold text-gray-800">
-                          Report Delivery:
-                        </span>{" "}
-                        Same day between
-                        <span className="font-semibold text-[#0e1a6b]">
-                          {" "}6:00 PM – 7:00 PM
-                        </span>.
-                      </>
-                    )}
-                  </p>
+                  <div className="flex sm:flex-col items-baseline sm:items-end justify-between border-t sm:border-t-0 border-slate-200/70 pt-2.5 sm:pt-0 shrink-0">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-navy/50 sm:mb-0.5">
+                      Total Fee
+                    </span>
+                    <span className="font-display font-extrabold text-xl sm:text-2xl text-[#3b7a24] tracking-tight">
+                      ₹{getTestPrice(form.Tests || tests).extra.toLocaleString()}
+                    </span>
+                  </div>
                 </div>
               </div>
             )}
@@ -1306,9 +1326,8 @@ export default function AppointmentPage() {
 
             {/* ── Status Message Banner ── */}
             {statusMsg.text && (
-              <div className={`mt-4 p-3.5 rounded-xl text-xs font-medium ${
-                statusMsg.type === 'success' ? 'bg-[#3b7a24]/10 text-[#3b7a24] border border-[#3b7a24]/20' : 'bg-red-50 text-red-600 border border-red-100'
-              }`}>
+              <div className={`mt-4 p-3.5 rounded-xl text-xs font-medium ${statusMsg.type === 'success' ? 'bg-[#3b7a24]/10 text-[#3b7a24] border border-[#3b7a24]/20' : 'bg-red-50 text-red-600 border border-red-100'
+                }`}>
                 {statusMsg.text}
               </div>
             )}
