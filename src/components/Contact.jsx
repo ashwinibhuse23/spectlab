@@ -241,7 +241,7 @@ export default function Contact() {
                     >
                       Privacy Policy
                     </Link>{' '}
-                    and consent to SPECT LAB using my information to respond to my inquiry. *
+                    and consent to SPECT LAB using my information to respond to my inquiry. 
                   </span>
                 </label>
                 {errors.privacyAgree && <span className="text-red-500 text-[11px] ml-6 mt-1 block font-medium">{errors.privacyAgree}</span>}
