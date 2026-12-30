@@ -31,12 +31,11 @@ export default function Services() {
             Our Core Specialties
           </div>
           <h2
-            className="font-display font-extrabold text-[#0e1a6b] text-3xl lg:text-4xl mb-5"
-            style={{ lineHeight: '1.3' }}
+            className="font-display font-extrabold text-[#0e1a6b] text-2xl sm:text-3xl lg:text-4xl mb-3 sm:mb-5 leading-[1.3]"
           >
             Advanced Diagnostic & Therapeutic Services
           </h2>
-          <p className="text-[#0e1a6bbf] leading-relaxed text-base lg:text-lg">
+          <p className="text-[#0e1a6bbf] leading-relaxed text-sm sm:text-base lg:text-lg">
             Expert Nuclear Medicine and Molecular Imaging focused on precision, innovation, and compassionate patient care.
           </p>
         </div>
@@ -49,7 +48,7 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="group relative overflow-hidden rounded-[24px] h-[310px] sm:h-[350px] lg:h-[390px] shadow-lg shadow-[#0e1a6b]/5 hover:shadow-2xl hover:shadow-[#0e1a6b]/20 hover:-translate-y-1.5 transition-all duration-500"
+              className="group relative overflow-hidden rounded-[20px] sm:rounded-[24px] h-[260px] sm:h-[340px] lg:h-[390px] shadow-lg shadow-[#0e1a6b]/5 hover:shadow-2xl hover:shadow-[#0e1a6b]/20 hover:-translate-y-1.5 transition-all duration-500"
             >
               {/* Full Background Image */}
               <img
@@ -65,7 +64,7 @@ export default function Services() {
               {/* Content Overlay */}
               <div className="absolute inset-0 p-6 sm:p-7 flex flex-col justify-end">
                 <div className="transform transition-transform duration-500 translate-y-2 group-hover:translate-y-0">
-                  <h3 className="font-display font-bold text-white text-2xl lg:text-[26px] mb-4 leading-tight drop-shadow-md">
+                  <h3 className="font-display font-bold text-white text-xl sm:text-2xl lg:text-[26px] mb-3 sm:mb-4 leading-tight drop-shadow-md">
                     {service.name}
                   </h3>
 

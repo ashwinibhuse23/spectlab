@@ -78,49 +78,49 @@ export default function NewsLetterPage() {
         <div className="max-w-[1400px] mx-auto px-4 lg:px-8 relative z-10">
 
           {/* Header Section */}
-          <div className="mb-10 fade-up text-center max-w-3xl mx-auto">
-            <div className="inline-flex items-center justify-center gap-2 text-[#3b7a24] font-display font-semibold mb-4">
-              <span className="w-10 h-px bg-[#3b7a24]" />
+          <div className="mb-8 sm:mb-10 fade-up text-center max-w-3xl mx-auto">
+            <div className="inline-flex items-center justify-center gap-2 text-[#3b7a24] font-display font-semibold mb-3 sm:mb-4 text-xs sm:text-sm">
+              <span className="w-6 sm:w-10 h-px bg-[#3b7a24]" />
               STAY INFORMED
-              <span className="w-10 h-px bg-[#3b7a24]" />
+              <span className="w-6 sm:w-10 h-px bg-[#3b7a24]" />
             </div>
-            <h2 className="font-display font-extrabold text-navy text-4xl md:text-5xl mb-6">
+            <h2 className="font-display font-extrabold text-navy text-2xl sm:text-4xl md:text-5xl mb-3 sm:mb-6">
               Newsletter Library
             </h2>
-            <p className="text-navy/70 text-lg leading-relaxed mx-auto max-w-xl">
+            <p className="text-navy/70 text-sm sm:text-base md:text-lg leading-relaxed mx-auto max-w-xl">
               Explore our monthly newsletters featuring the latest developments, research highlights, clinical updates and news from SpectLab.
             </p>
           </div>
 
           {/* Latest Edition Card */}
-          <div className="mt-6 bg-white rounded-3xl shadow-xl shadow-navy/5 border border-slate-100 p-5 lg:p-8 flex flex-col lg:flex-row gap-8 lg:gap-12 mb-12 fade-up lg:w-11/12 xl:w-11/12 mx-auto relative z-10">
-            <div className="lg:w-5/12 rounded-2xl overflow-hidden bg-[#243388] shadow-inner shrink-0">
+          <div className="mt-4 sm:mt-6 bg-white rounded-2xl sm:rounded-3xl shadow-xl shadow-navy/5 border border-slate-100 p-4 sm:p-5 lg:p-8 flex flex-col lg:flex-row gap-5 sm:gap-8 lg:gap-12 mb-8 sm:mb-12 fade-up lg:w-11/12 xl:w-11/12 mx-auto relative z-10">
+            <div className="lg:w-5/12 rounded-xl sm:rounded-2xl overflow-hidden bg-[#243388] shadow-inner shrink-0">
               <img src={latest.image} alt="Latest Newsletter" className="w-full h-full object-cover" />
             </div>
 
-            <div className="flex-1 flex flex-col justify-center py-4 lg:pr-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#eaf4e7] text-[#3b7a24] text-xs font-bold w-fit mb-5 uppercase tracking-wide">
+            <div className="flex-1 flex flex-col justify-center py-1 sm:py-4 lg:pr-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#eaf4e7] text-[#3b7a24] text-[11px] sm:text-xs font-bold w-fit mb-3 sm:mb-5 uppercase tracking-wide">
                 <CalendarDays className="w-3.5 h-3.5" /> LATEST ISSUE
               </div>
 
-              <h2 className="font-display font-extrabold text-navy text-4xl mb-3">{latest.title}</h2>
-              <p className="text-[#3b7a24] font-bold text-sm mb-6">
+              <h2 className="font-display font-extrabold text-navy text-2xl sm:text-3xl lg:text-4xl mb-2 sm:mb-3">{latest.title}</h2>
+              <p className="text-[#3b7a24] font-bold text-xs sm:text-sm mb-4 sm:mb-6">
                 {latest.date} {latest.volume && latest.issue && `| Volume ${latest.volume} • Issue ${latest.issue}`}
               </p>
 
-              <p className="text-navy/70 leading-relaxed mb-8 max-w-md">
+              <p className="text-navy/70 text-sm sm:text-base leading-relaxed mb-5 sm:mb-8 max-w-md">
                 {latest.description}
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center gap-4 mb-3">
+              <div className="flex flex-col sm:flex-row items-center gap-4 mb-1 sm:mb-3">
 
                 <a
                   href={process.env.PUBLIC_URL + latest.pdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#3b7a24] text-white font-bold py-3 px-8 rounded-lg border-2 border-[#3b7a24] hover:bg-white hover:text-navy transition-colors"
+                  className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#3b7a24] text-white font-bold text-sm sm:text-base py-2.5 sm:py-3 px-6 sm:px-8 rounded-lg border-2 border-[#3b7a24] hover:bg-white hover:text-navy transition-colors"
                 >
-                  <Eye className="w-5 h-5" /> Read more
+                  <Eye className="w-4 h-4 sm:w-5 sm:h-5" /> Read more
                 </a>
               </div>
 
@@ -129,8 +129,8 @@ export default function NewsLetterPage() {
 
           {/* Archive Section */}
           <div className="fade-up">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-slate-200 pb-5 mb-8">
-              <h2 className="font-display font-extrabold text-navy text-2xl mb-0">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 border-b border-slate-200 pb-4 sm:pb-5 mb-6 sm:mb-8">
+              <h2 className="font-display font-extrabold text-navy text-xl sm:text-2xl mb-0">
                 Newsletter Archive
               </h2>
 
@@ -146,12 +146,12 @@ export default function NewsLetterPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 lg:gap-x-8 gap-y-6 lg:gap-y-8 mb-24">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-6 lg:gap-x-8 gap-y-5 sm:gap-y-6 lg:gap-y-8 mb-12 sm:mb-16 lg:mb-24">
               {archiveNewsletters.map((n) => (
-                <div key={n.id} className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 flex overflow-hidden group min-h-[160px] h-full">
+                <div key={n.id} className="bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col sm:flex-row overflow-hidden group min-h-[160px] h-full">
                   {/* Image side */}
-                  <div className="w-1/3 sm:w-2/5 shrink-0 relative overflow-hidden bg-[#243388]">
-                    <img src={n.image} alt={n.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div className="w-full sm:w-2/5 shrink-0 relative overflow-hidden bg-[#243388]">
+                    <img src={n.image} alt={n.title} className="w-full h-auto sm:h-full object-contain sm:object-cover transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-r from-navy/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   </div>
 
@@ -198,17 +198,17 @@ export default function NewsLetterPage() {
             </div>
 
             {/* Subscribe Banner */}
-            <div className="bg-[#f3f9f1] border border-[#d3ecd0] rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-6 fade-up">
-              <div className="flex items-center gap-5">
-                <div className="w-14 h-14 bg-[#3b7a24] text-white rounded-full flex items-center justify-center shrink-0 shadow-lg shadow-[#3b7a24]/30">
-                  <Mail className="w-6 h-6" />
+            <div className="bg-[#f3f9f1] border border-[#d3ecd0] rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 fade-up text-center sm:text-left">
+              <div className="flex flex-col sm:flex-row items-center gap-3.5 sm:gap-5">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-[#3b7a24] text-white rounded-full flex items-center justify-center shrink-0 shadow-lg shadow-[#3b7a24]/30">
+                  <Mail className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div>
-                  <h4 className="font-display font-bold text-navy text-lg mb-1">Never miss an update!</h4>
-                  <p className="text-navy/70 text-sm">Subscribe to our newsletter and get the latest editions delivered to your inbox.</p>
+                  <h4 className="font-display font-bold text-navy text-base sm:text-lg mb-1">Never miss an update!</h4>
+                  <p className="text-navy/70 text-xs sm:text-sm">Subscribe to our newsletter and get the latest editions delivered to your inbox.</p>
                 </div>
               </div>
-              <Link to="/contact" className="whitespace-nowrap flex items-center gap-2 bg-[#3b7a24] text-white border-2 border-[#3b7a24] hover:bg-white hover:text-navy font-bold py-2.5 px-6 rounded-lg transition-all shadow-sm">
+              <Link to="/contact" className="w-full sm:w-auto justify-center whitespace-nowrap flex items-center gap-2 bg-[#3b7a24] text-white border-2 border-[#3b7a24] hover:bg-white hover:text-navy font-bold text-sm sm:text-base py-2.5 px-6 rounded-lg transition-all shadow-sm">
                 Subscribe Now <ChevronRight className="w-4 h-4" />
               </Link>
             </div>

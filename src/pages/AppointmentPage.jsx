@@ -1413,7 +1413,7 @@ export default function AppointmentPage() {
                 type="submit"
                 disabled={loading}
                 aria-label="Book Appointment"
-                className="group w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-3 font-display font-bold pl-6 pr-2 py-2 rounded-full bg-[#3b7a24] hover:bg-[#2e621c] text-white shadow-md shadow-[#3b7a24]/25 transition-all duration-200 cursor-pointer active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="group w-auto inline-flex items-center gap-2.5 sm:gap-3 font-display font-bold text-sm sm:text-base pl-4 pr-1.5 py-1.5 sm:pl-6 sm:pr-2 sm:py-2 rounded-full bg-[#3b7a24] hover:bg-[#2e621c] text-white shadow-md shadow-[#3b7a24]/25 transition-all duration-200 cursor-pointer active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>Sending request...</>
@@ -1423,9 +1423,9 @@ export default function AppointmentPage() {
                   <>Book Appointment</>
                 )}
                 <span
-                  className="w-10 h-10 rounded-full flex items-center justify-center transition-transform bg-white text-[#3b7a24] group-hover:rotate-45 shadow-xs"
+                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-transform bg-white text-[#3b7a24] group-hover:rotate-45 shadow-xs"
                 >
-                  {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
+                  {loading ? <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" /> : <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                 </span>
               </button>
             </div>

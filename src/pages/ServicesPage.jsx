@@ -298,7 +298,7 @@ function ServiceCard({ service, index, isHighlighted }) {
       id={cardId}
       className={`bg-white rounded-2xl shadow-sm hover:shadow-xl border transition-all duration-500
                  group cursor-pointer overflow-hidden
-                 flex flex-col h-[245px] w-full will-change-transform ${
+                 flex flex-col min-h-[225px] sm:h-[245px] w-full will-change-transform ${
                    isHighlighted ? 'border-[#3b7a24] ring-4 ring-[#3b7a24]/30 shadow-2xl scale-[1.02]' : 'border-slate-100'
                  }`}
       style={{
@@ -330,16 +330,16 @@ function ServiceCard({ service, index, isHighlighted }) {
       }}
     >
       {/* Body */}
-      <div className="p-6 flex flex-col flex-1 justify-between">
+      <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between">
         <div>
           <h3
-            className="font-display font-extrabold text-[#0b1559] text-[18px] tracking-wider
-                       uppercase mb-2.5 group-hover:text-[#3b7a24] transition-colors duration-300
-                       leading-tight min-h-[48px] flex items-center line-clamp-2"
+            className="font-display font-extrabold text-[#0b1559] text-[16px] sm:text-[18px] tracking-wider
+                       uppercase mb-2 sm:mb-2.5 group-hover:text-[#3b7a24] transition-colors duration-300
+                       leading-tight min-h-[42px] sm:min-h-[48px] flex items-center line-clamp-2"
           >
             {service.title}
           </h3>
-          <p className="text-[#0b1559]/65 text-[16px] leading-relaxed line-clamp-3 overflow-hidden text-ellipsis">
+          <p className="text-[#0b1559]/65 text-[14.5px] sm:text-[16px] leading-relaxed line-clamp-3 overflow-hidden text-ellipsis">
             {service.description}
           </p>
         </div>
@@ -364,8 +364,28 @@ function ServiceCard({ service, index, isHighlighted }) {
 function ServiceSection({ icon: Icon, title, subtitle, services, highlightedId }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const cardsPerView = 3;
+  const [cardsPerView, setCardsPerView] = useState(() => {
+    if (typeof window === 'undefined') return 3;
+    if (window.innerWidth < 768) return 1;
+    if (window.innerWidth < 1024) return 2;
+    return 3;
+  });
+
+  useEffect(() => {
+    const updateCardsPerView = () => {
+      if (window.innerWidth < 768) setCardsPerView(1);
+      else if (window.innerWidth < 1024) setCardsPerView(2);
+      else setCardsPerView(3);
+    };
+    window.addEventListener('resize', updateCardsPerView);
+    return () => window.removeEventListener('resize', updateCardsPerView);
+  }, []);
+
   const maxIndex = Math.max(0, services.length - cardsPerView);
+
+  useEffect(() => {
+    setCurrentIndex((prev) => Math.min(prev, maxIndex));
+  }, [maxIndex]);
 
   // Auto-slide interval (slides every 4 seconds unless hovered)
   useEffect(() => {
@@ -406,7 +426,7 @@ function ServiceSection({ icon: Icon, title, subtitle, services, highlightedId }
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Header & Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 mb-2 sm:mb-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#3b7a24]/10 flex items-center justify-center flex-shrink-0 text-[#3b7a24]">
             <Icon className="w-5 h-5" />
@@ -449,14 +469,14 @@ function ServiceSection({ icon: Icon, title, subtitle, services, highlightedId }
         )}
       </div>
 
-      <div className="w-full h-px bg-slate-200 mb-6" />
+      <div className="w-full h-px bg-slate-200 mb-3 sm:mb-6" />
 
       {/* Slider Viewport Container */}
-      <div className="relative overflow-hidden py-2 px-1">
+      <div className="relative overflow-hidden py-1 sm:py-2 px-1">
         <div
           className="flex transition-transform duration-500 ease-out gap-6"
           style={{
-            transform: `translateX(calc(-${currentIndex * (100 / cardsPerView)}% - ${currentIndex * 8}px))`,
+            transform: `translateX(calc(-${currentIndex * (100 / cardsPerView)}% - ${currentIndex * (cardsPerView === 1 ? 24 : cardsPerView === 2 ? 12 : 8)}px))`,
           }}
         >
           {services.map((s, i) => (
@@ -475,7 +495,7 @@ function ServiceSection({ icon: Icon, title, subtitle, services, highlightedId }
       </div>
 
       {/* Pagination Indicator Dots */}
-      {totalPages > 1 && (
+      {totalPages > 1 && cardsPerView > 1 && (
         <div className="flex justify-center items-center gap-2 mt-6">
           {Array.from({ length: totalPages }).map((_, idx) => (
             <button
@@ -658,7 +678,7 @@ export default function ServicesPage() {
           {/* Paragraphs — smooth fade via IntersectionObserver, no framer glitch */}
           <div
             ref={introRef}
-            className="space-y-5 text-[#0b1559]/70 leading-relaxed text-[12px]"
+            className="space-y-4 sm:space-y-5 text-[#0b1559]/70 leading-relaxed text-[14px] sm:text-[13px] lg:text-[12px] text-justify sm:text-left"
             style={{
               opacity: 0,
               transform: 'translateY(20px)',
@@ -699,13 +719,13 @@ export default function ServicesPage() {
           </div>
 
           {/* Tab Switcher */}
-          <div className="flex justify-center mb-8 px-4 w-full">
-            <div className="inline-flex bg-white rounded-full p-1 shadow-sm border border-slate-200 gap-1 overflow-x-auto no-scrollbar max-w-full" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+          <div className="flex justify-center mb-6 sm:mb-8 px-1 sm:px-4 w-full">
+            <div className="flex flex-col sm:inline-flex sm:flex-row w-full max-w-[270px] sm:max-w-full sm:w-auto bg-white rounded-2xl sm:rounded-full p-1 shadow-sm border border-slate-200 gap-1">
               {tabs.map(({ id, label, icon: Icon }) => (
                 <button
                   key={id}
                   onClick={() => setActiveTab(id)}
-                  className={`whitespace-nowrap inline-flex flex-shrink-0 items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-[13px]
+                  className={`whitespace-nowrap w-full sm:w-auto inline-flex flex-shrink-0 items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl sm:rounded-full text-[11.5px] sm:text-[13px]
                     font-display font-semibold transition-all duration-300 ${activeTab === id
                       ? 'bg-[#0b1559] text-white shadow-md'
                       : 'text-[#0b1559]/65 hover:text-[#0b1559] hover:bg-slate-50'
@@ -759,10 +779,10 @@ export default function ServicesPage() {
 
           {/* Bottom CTA Banner */}
           <div
-            className="mt-10 bg-[#0b1559] rounded-2xl px-8 py-5
-                        flex flex-col sm:flex-row items-center justify-between gap-4"
+            className="mt-8 sm:mt-10 bg-[#0b1559] rounded-2xl px-5 py-5 sm:px-8
+                        flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
           >
-            <div className="flex items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
               <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
                 <Phone className="w-5 h-5 text-white" />
               </div>

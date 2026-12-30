@@ -65,10 +65,10 @@ export default function AboutPage() {
               Our Story
               <span className="w-8 sm:w-12 h-px bg-[#3b7a24]" />
             </div>
-            <h2 className="font-display font-extrabold text-[#0e1a6b] text-3xl md:text-4xl lg:text-[40px] leading-[1.2] mb-8 lg:mb-10">
+            <h2 className="font-display font-extrabold text-[#0e1a6b] text-2xl sm:text-3xl md:text-4xl lg:text-[40px] leading-[1.2] mb-5 sm:mb-8 lg:mb-10">
               Trusted Excellence in Diagnostic Imaging
             </h2>
-            <div className="space-y-6 text-[#0e1a6b]/85 text-[16px] md:text-[18px] leading-[1.8] text-center md:text-justify">
+            <div className="space-y-4 sm:space-y-6 text-[#0e1a6b]/85 text-[14.5px] sm:text-[16px] md:text-[18px] leading-[1.7] sm:leading-[1.8] text-justify">
               <p>
                 SPECT LAB is a proprietary organization started in the year 2001 by Dr. Shrikant Solav who holds a post graduate degree in medicine and nuclear medicine. Initially, there was single equipment and a team of three technologists to support the work.
                 In the year 2004, there was an addition of a second Gamma camera to the clinic.
@@ -188,7 +188,7 @@ export default function AboutPage() {
               </motion.div>
 
               {/* Cards grid */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
                 {cards.map((card, idx) => (
                   <motion.div
                     key={card.key}
@@ -196,7 +196,7 @@ export default function AboutPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-60px' }}
                     transition={{ duration: 0.6, delay: idx * 0.12 }}
-                    className="relative bg-white rounded-2xl p-6 overflow-hidden soft-shadow group"
+                    className="relative bg-white rounded-2xl p-5 sm:p-6 overflow-hidden soft-shadow group"
                   >
                     {/* Decorative bg circle */}
                     <div
@@ -298,7 +298,7 @@ export default function AboutPage() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.8, delay: 0.15 }}
-              className="flex-1 flex flex-col lg:mt-2 sm:mt-1"
+              className="flex-1 w-full min-w-0 flex flex-col lg:mt-2 sm:mt-1"
             >
               {/* Headline */}
               <h3 className="font-display font-extrabold text-[#0e1a6b] text-xl sm:text-[22px] lg:text-[25px] leading-tight mb-1.5">
@@ -459,7 +459,7 @@ export default function AboutPage() {
               >
                 {/* Photo */}
                 <div
-                  className="relative w-full sm:w-[200px] h-56 sm:h-auto shrink-0"
+                  className="relative w-full sm:w-[200px] h-64 sm:h-auto shrink-0"
                   style={{ background: 'linear-gradient(160deg, #e8ecf5 0%, #d0d8ee 100%)' }}
                 >
                   <img
@@ -469,8 +469,8 @@ export default function AboutPage() {
                   />
                 </div>
                 {/* Content */}
-                <div className="flex-1 p-5">
-                  <h3 className="font-display font-extrabold text-[#0e1a6b] text-xl leading-tight mb-1">
+                <div className="flex-1 p-4 sm:p-5">
+                  <h3 className="font-display font-extrabold text-[#0e1a6b] text-lg sm:text-xl leading-tight mb-1">
                     Kiran Ayre
                   </h3>
                   <p className="text-[#3b7a24] font-semibold text-[12px] leading-snug mb-3">
@@ -516,18 +516,18 @@ export default function AboutPage() {
             >
               {/* Doctor 2 Photo — absolutely fills the column */}
               <div
-                className="relative w-full sm:w-[200px] h-56 sm:h-auto shrink-0"
+                className="relative w-full sm:w-[200px] h-64 sm:h-auto shrink-0"
                 style={{ background: 'linear-gradient(160deg, #e8ecf5 0%, #d0d8ee 100%)' }}
               >
                 <img
                   src="/shilendra.webp"
                   alt="Dr. Shailendra Savale"
-                  className="absolute inset-0 w-full h-full object-cover object-center"
+                  className="absolute inset-0 w-full h-full object-cover object-top sm:object-center"
                 />
               </div>
               {/* Content */}
-              <div className="flex-1 p-5">
-                <h3 className="font-display font-extrabold text-[#0e1a6b] text-xl leading-tight mb-1">
+              <div className="flex-1 p-4 sm:p-5">
+                <h3 className="font-display font-extrabold text-[#0e1a6b] text-lg sm:text-xl leading-tight mb-1">
                   Dr. Shailendra Savale
                 </h3>
                 <p className="text-[#3b7a24] font-semibold text-[12px] leading-snug mb-3">
@@ -571,7 +571,7 @@ export default function AboutPage() {
             >
               {/* Doctor 3 Photo — absolutely fills the column */}
               <div
-                className="relative w-full sm:w-[200px] h-56 sm:h-auto shrink-0"
+                className="relative w-full sm:w-[200px] h-64 sm:h-auto shrink-0"
                 style={{ background: 'linear-gradient(160deg, #e8ecf5 0%, #d0d8ee 100%)' }}
               >
                 <img
@@ -581,8 +581,8 @@ export default function AboutPage() {
                 />
               </div>
               {/* Content */}
-              <div className="flex-1 p-5">
-                <h3 className="font-display font-extrabold text-[#0e1a6b] text-xl leading-tight mb-1">
+              <div className="flex-1 p-4 sm:p-5">
+                <h3 className="font-display font-extrabold text-[#0e1a6b] text-lg sm:text-xl leading-tight mb-1">
                   Dr. Swaragandha Jadhav (Kadam)
                 </h3>
                 <p className="text-[#3b7a24] font-semibold text-[12px] leading-snug mb-3">
@@ -622,7 +622,7 @@ export default function AboutPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.65, delay: 0.1 }}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"
           >
             {[
               {
@@ -673,7 +673,7 @@ export default function AboutPage() {
             ].map((pillar, i) => (
               <div
                 key={i}
-                className="bg-white rounded-xl p-3 flex flex-col items-center text-center gap-1.5 hover:-translate-y-1 transition-transform duration-300"
+                className="bg-white rounded-xl p-3 flex flex-col items-center text-center gap-1.5 hover:-translate-y-1 transition-transform duration-300 last:col-span-2 sm:last:col-span-1"
                 style={{ border: '1.5px solid rgba(14,26,107,0.07)', boxShadow: '0 2px 16px rgba(14,26,107,0.06)' }}
               >
                 <div className="w-9 h-9 rounded-full bg-[#f3f4fb] text-[#0e1a6b]/60 flex items-center justify-center mb-0.5">
@@ -705,7 +705,7 @@ export default function AboutPage() {
               Why Choose SPECT LAB
               <span className="w-6 sm:w-8 h-[2px] bg-[#3b7a24]" />
             </div>
-            <h2 className="font-display font-extrabold text-[#0e1a6b] text-3xl md:text-4xl leading-tight mb-4">
+            <h2 className="font-display font-extrabold text-[#0e1a6b] text-2xl sm:text-3xl md:text-4xl leading-tight mb-3 sm:mb-4">
               Why Patients & Physicians Trust Us
             </h2>
 
@@ -716,7 +716,7 @@ export default function AboutPage() {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-100px" }}
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
           >
             {[
               { icon: Microscope, title: 'Advanced Imaging', desc: 'Utilizing modern PET-CT and SPECT-CT systems for accurate diagnostic results.' },

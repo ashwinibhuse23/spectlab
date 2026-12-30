@@ -414,11 +414,11 @@ export default function Reviews() {
             <span className="w-6 sm:w-8 h-[2px] bg-[#3b7a24]" />
           </div>
 
-          <h2 className="font-display font-extrabold text-[#0e1a6b] text-3xl md:text-4xl leading-tight mb-3">
+          <h2 className="font-display font-extrabold text-[#0e1a6b] text-2xl sm:text-3xl md:text-4xl leading-tight mb-3">
             Trusted by Thousands of Patients
           </h2>
 
-          <p className="text-[#0e1a6b]/80 text-[15px] md:text-[16px] max-w-lg mx-auto leading-relaxed">
+          <p className="text-[#0e1a6b]/80 text-sm sm:text-[15px] md:text-[16px] max-w-lg mx-auto leading-relaxed">
             Reviews from Google, displayed with the original
             reviewer attribution.
           </p>
@@ -429,15 +429,10 @@ export default function Reviews() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55, delay: 0.18 }}
-            className="flex w-full max-w-[820px] mx-auto mt-6 rounded-2xl overflow-hidden"
-            style={{
-              border: "1.5px solid rgba(14,26,107,0.10)",
-              boxShadow: "0 6px 30px rgba(14,26,107,0.08)",
-              background: "#fff",
-            }}
+            className="flex flex-col sm:flex-row w-full max-w-[820px] mx-auto mt-6 rounded-2xl overflow-hidden bg-white border-[1.5px] border-[#0e1a6b]/10 shadow-[0_6px_30px_rgba(14,26,107,0.08)]"
           >
             {/* Overall rating */}
-            <div className="flex-1 flex items-center justify-center gap-3 px-3 sm:px-8 py-4 sm:py-6 border-r border-[#0e1a6b]/10">
+            <div className="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 px-4 sm:px-8 py-4 sm:py-6 border-b sm:border-b-0 sm:border-r border-[#0e1a6b]/10 text-center sm:text-left">
               <span className="font-display font-extrabold text-[#0e1a6b] text-[26px] sm:text-[32px] leading-none">
                 {rating != null
                   ? rating.toFixed(1)
@@ -446,7 +441,7 @@ export default function Reviews() {
                     : "—"}
               </span>
 
-              <div className="flex flex-col gap-1 text-left">
+              <div className="flex flex-col items-center sm:items-start gap-1">
                 <Stars rating={5} />
                 <span className="text-[#0e1a6b]/50 text-[11px] font-display font-semibold leading-none tracking-wide">
                   Rating
@@ -455,8 +450,8 @@ export default function Reviews() {
             </div>
 
             {/* Total Google reviews */}
-            <div className="flex-1 flex items-center justify-center gap-2 px-3 sm:px-8 py-4 sm:py-6 border-r border-[#0e1a6b]/10">
-              <span className="font-display font-extrabold text-[#3b7a24] text-[22px] sm:text-[32px] leading-none">
+            <div className="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-4 sm:px-8 py-4 sm:py-6 border-b sm:border-b-0 sm:border-r border-[#0e1a6b]/10 text-center sm:text-left">
+              <span className="font-display font-extrabold text-[#3b7a24] text-[24px] sm:text-[32px] leading-none">
                 {totalReviews != null
                   ? totalReviews.toLocaleString()
                   : loading
@@ -464,16 +459,16 @@ export default function Reviews() {
                     : "—"}
               </span>
 
-              <span className="text-[#0e1a6b]/60 text-[11px] sm:text-[12px] font-display font-semibold leading-snug text-left">
+              <span className="text-[#0e1a6b]/60 text-[11px] sm:text-[12px] font-display font-semibold leading-snug">
                 Google reviews
               </span>
             </div>
 
             {/* Google label */}
-            <div className="flex-1 flex items-center justify-center gap-2 sm:gap-3 px-3 sm:px-8 py-4 sm:py-6">
+            <div className="flex-1 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 px-4 sm:px-8 py-4 sm:py-6 text-center sm:text-left">
               <GoogleIcon />
 
-              <div className="flex flex-col gap-0.5 text-left">
+              <div className="flex flex-col items-center sm:items-start gap-0.5">
                 <span className="font-display font-bold text-[#0e1a6b] text-[13px] sm:text-[14px] leading-none">
                   Google
                 </span>

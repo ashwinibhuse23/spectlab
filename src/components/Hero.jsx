@@ -26,7 +26,7 @@ export default function Hero() {
   return (
     <section id="home" className="relative z-20 pt-20 sm:pt-24 lg:pt-28 pb-6 sm:pb-8 lg:pb-10 bg-[#f3f1fb]">
       <div className="max-w-[1920px] mx-auto px-3 md:px-4 lg:px-5">
-        <div className="relative rounded-[20px] sm:rounded-[32px] min-h-[480px] sm:min-h-[530px] lg:min-h-[580px] bg-white flex flex-col justify-center">
+        <div className="relative rounded-[20px] sm:rounded-[32px] min-h-[420px] sm:min-h-[520px] lg:min-h-[580px] bg-white flex flex-col justify-center">
           {/* Background image */}
           <div className="absolute inset-0 rounded-[20px] sm:rounded-[32px] overflow-hidden pointer-events-none">
             {heroSlides.map((s, i) => (
@@ -44,7 +44,7 @@ export default function Hero() {
           </div>
 
           {/* Content */}
-          <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-10 lg:px-16 pt-16 sm:pt-20 lg:pt-22 pb-16 sm:pb-20 lg:pb-22">
+          <div className="relative z-10 w-full max-w-[1400px] mx-auto px-4 sm:px-10 lg:px-16 pt-16 sm:pt-20 lg:pt-22 pb-20 sm:pb-20 lg:pb-22">
             <motion.div
               key={`content-${active}`}
               initial={{ opacity: 0, y: 30 }}
@@ -58,20 +58,20 @@ export default function Hero() {
                   {slide.eyebrow}
                 </motion.div>
               )}
-              <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="font-display font-extrabold text-white text-[31px] sm:text-[37px] md:text-[45px] lg:text-[51px] xl:text-[55px] leading-[1.2] md:leading-[1.15] tracking-tight mb-3 sm:mb-5 whitespace-pre-line">
+              <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }} className="font-display font-extrabold text-white text-[24px] sm:text-[37px] md:text-[45px] lg:text-[51px] xl:text-[55px] leading-[1.2] md:leading-[1.15] tracking-tight mb-3 sm:mb-5 whitespace-pre-line">
                 {slide.title}
               </motion.h1>
-              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.8 }} className="flex flex-col items-start gap-4 sm:gap-5 mt-6 sm:mt-8">
-                <div className="flex flex-row flex-wrap items-center gap-3 sm:gap-4 mt-2 sm:mt-4">
-                  <Link to="/appointment" className="group inline-flex items-center gap-3 bg-gradient-to-r from-[#3b7a24] via-[#32691e] to-[#255417] text-white font-display font-bold pl-6 pr-2 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg shadow-[#3b7a24]/25 hover:shadow-[#3b7a24]/40 border border-white/20 active:scale-95">
-                    <span className="text-sm sm:text-base tracking-wide">Book Appointment</span>
-                    <span className="w-9 h-9 rounded-full bg-white text-[#3b7a24] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300 shrink-0 shadow-sm">
-                      <ArrowRight className="w-4 h-4" />
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.8 }} className="flex flex-col items-start gap-4 sm:gap-5 mt-5 sm:mt-8 w-full sm:w-auto">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-2.5 sm:gap-4 mt-1 sm:mt-4 w-full sm:w-auto">
+                  <Link to="/appointment" className="group w-auto inline-flex items-center gap-2.5 sm:gap-3 bg-gradient-to-r from-[#3b7a24] via-[#32691e] to-[#255417] text-white font-display font-bold pl-4 pr-1.5 py-1.5 sm:pl-6 sm:pr-2 sm:py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg shadow-[#3b7a24]/25 hover:shadow-[#3b7a24]/40 border border-white/20 active:scale-95">
+                    <span className="text-xs sm:text-base tracking-wide">Book Appointment</span>
+                    <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-[#3b7a24] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300 shrink-0 shadow-sm">
+                      <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     </span>
                   </Link>
                   
-                  <div className="relative">
-                    <div className="group flex items-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-display font-bold pl-5 pr-1.5 py-1.5 rounded-full transition-colors focus-within:bg-white/20">
+                  <div className="relative w-auto">
+                    <div className="group flex items-center gap-2 sm:gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-display font-bold pl-4 pr-1 py-1 sm:pl-5 sm:pr-1.5 sm:py-1.5 rounded-full transition-colors focus-within:bg-white/20 w-auto">
                       <input 
                         type="text"
                         placeholder="Search Scans..."
@@ -82,17 +82,17 @@ export default function Hero() {
                         }}
                         onFocus={() => setIsDropdownOpen(true)}
                         onBlur={() => setTimeout(() => setIsDropdownOpen(false), 250)}
-                        className="bg-transparent outline-none w-32 sm:w-40 placeholder:text-white/80 text-sm font-display font-bold text-white"
+                        className="bg-transparent outline-none w-28 sm:w-40 placeholder:text-white/80 text-xs sm:text-sm font-display font-bold text-white"
                       />
-                      <div className="w-9 h-9 rounded-full bg-white text-navy flex items-center justify-center shrink-0 cursor-pointer" onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
-                        <Search className="w-4 h-4" />
+                      <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-navy flex items-center justify-center shrink-0 cursor-pointer" onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
+                        <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                       </div>
                     </div>
                     
                     {isDropdownOpen && (
                       <div 
                         onMouseDown={(e) => e.preventDefault()}
-                        className="absolute top-full left-0 mt-2.5 w-[310px] sm:w-[360px] bg-white rounded-2xl shadow-2xl border border-navy/10 overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+                        className="absolute top-full left-0 mt-2.5 w-full sm:w-[360px] max-w-[calc(100vw-2.5rem)] bg-white rounded-2xl shadow-2xl border border-navy/10 overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200"
                       >
                         <div className="px-4 py-2 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
                           <span className="text-[11px] font-bold text-navy uppercase tracking-wider">Select or Search Scan</span>
