@@ -5,6 +5,13 @@ import {
 } from 'lucide-react';
 import { sendAppointmentEmail } from '../lib/api';
 import { services, bookingTestsList } from '../mock';
+import {
+  getTodayDateString,
+  validateAppointmentDate,
+  getAvailableTimeSlots,
+  validateAppointmentTime,
+  isTimeSlotPast,
+} from '../lib/appointmentSchedule';
 
 // Auto-timing per test
 const testTimings = {
@@ -74,8 +81,8 @@ const testTimings = {
   'Colloid Liver Scan': '1 Hr',
   'COLLOID LIVER SCAN': '1 Hr',
 
-  // #18 HEPATOBILLARY SCAN (HIDA)
-  'HEPATOBILLARY SCAN (HIDA)': '2 days',
+  // #18 HEPATOBILIARY SCAN (HIDA)
+  'HEPATOBILIARY SCAN (HIDA)': '2 days',
   'HIDA Scan': '2 days',
 
   // #19 MECKEL'S SCAN
@@ -95,8 +102,8 @@ const testTimings = {
   'BRAIN SPECT': '5–6 days',
   'BRAIN SPECT (EPILEPSY / ALZEIMERS)': '5–6 days',
 
-  // #23 GASTRIC EMPTING
-  'GASTRIC EMPTING': '1–2 days',
+  // #23 GASTRIC EMPTYING
+  'GASTRIC EMPTYING': '1–2 days',
   'Gastric Emptying Scan': '1–2 days',
 
   // #24 G.E. REFLUX / MILK SCAN
@@ -127,9 +134,9 @@ const testTimings = {
   'LYMPHOSCINTIGRAPHY': '5 Hrs',
   'Lymphoscintigraphy': '5 Hrs',
 
-  // #31 DACROSCINTIGRAPHY
-  'DACROSCINTIGRAPHY': '4 Hrs',
-  'Dacroscintigraphy': '4 Hrs',
+  // #31 DACRYOSCINTIGRAPHY
+  'DACRYOSCINTIGRAPHY': '4 Hrs',
+  'Dacryoscintigraphy': '4 Hrs',
 
   // #32 Colonic Transit Time
   'Colonic Transit Time': '5–6 days',
@@ -178,8 +185,8 @@ const testTimings = {
   'PENTIXAFOR PET SCAN': '2–3 Hrs',
   'Pentixafor PET Scan': '2–3 Hrs',
 
-  // #42 TRIVEHXEXIN
-  'TRIVEHXEXIN': '2–3 Hrs',
+  // #42 TRIVEHEXIN
+  'TRIVEHEXIN': '2–3 Hrs',
   'Trivehexin': '2–3 Hrs',
   'Trivehexin PET CT Scan': '2–3 Hrs',
 
@@ -388,8 +395,10 @@ const getInstructionsForTest = (testName, language = 'en') => {
 
 export default function BookingModal({ isOpen, onClose }) {
   const [form, setForm] = useState({
-    name: '', email: '', phone: '', date: '', time: '', Tests: '', message: '', agree: false,
+    name: '', email: '', phone: '', date: '', time: '', preferredTime: '', Tests: '', message: '', agree: false,
   });
+  const [dateError, setDateError] = useState('');
+  const [timeError, setTimeError] = useState('');
   const [loading, setLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState({ type: '', text: '' });
   const [done, setDone] = useState(false);
@@ -425,8 +434,20 @@ export default function BookingModal({ isOpen, onClose }) {
     setShowPolicy(false);
   };
 
+  const morningOnlyTests = ['PET-CT IMAGING (FDG)', 'PET-CT Imaging Procedure (FDG)'];
+  const isMorningOnlyTest = morningOnlyTests.includes(form.Tests);
+  const availableTimeSlots = getAvailableTimeSlots(form.date, isMorningOnlyTest);
+
   const submit = async (e) => {
     e.preventDefault();
+    const dErr = validateAppointmentDate(form.date);
+    const tErr = validateAppointmentTime(form.date, form.preferredTime, isMorningOnlyTest);
+    setDateError(dErr);
+    setTimeError(tErr);
+    if (dErr || tErr) {
+      return;
+    }
+
     setLoading(true);
     setStatusMsg({ type: '', text: '' });
 
@@ -436,7 +457,9 @@ export default function BookingModal({ isOpen, onClose }) {
         email: form.email,
         phone: form.phone,
         date: form.date,
-        time: form.time,
+        time: form.preferredTime || form.time,
+        preferredTime: form.preferredTime,
+        scanDuration: form.time,
         tests: form.Tests,
         message: form.message,
       });
@@ -529,7 +552,16 @@ export default function BookingModal({ isOpen, onClose }) {
                     required value={form.Tests}
                     onChange={(e) => {
                       const selectedTest = e.target.value;
-                      setForm({ ...form, Tests: selectedTest, time: getTestTiming(selectedTest) });
+                      const resetMorningTime =
+                        morningOnlyTests.includes(selectedTest) &&
+                        form.preferredTime &&
+                        !['07:00 AM', '07:30 AM', '08:00 AM', '08:30 AM', '09:00 AM', '09:30 AM', '10:00 AM'].includes(form.preferredTime);
+                      setForm({
+                        ...form,
+                        Tests: selectedTest,
+                        time: getTestTiming(selectedTest),
+                        preferredTime: resetMorningTime ? '' : form.preferredTime,
+                      });
                     }}
                     className="appearance-none w-full bg-[#f3f1fb] rounded-full px-4 py-2.5 outline-none text-xs focus:ring-2 focus:ring-[#3b7a24]/40"
                   >
@@ -546,16 +578,41 @@ export default function BookingModal({ isOpen, onClose }) {
 
               {/* Row 3 */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-                <div className="relative">
-                  <Calendar className="w-3.5 h-3.5 absolute left-4 top-1/2 -translate-y-1/2 text-navy/40 pointer-events-none" />
-                  <input
-                    required
-                    type="date"
-                    min={new Date().toLocaleDateString('en-CA')}
-                    value={form.date}
-                    onChange={(e) => setForm({ ...form, date: e.target.value })}
-                    className="w-full bg-[#f3f1fb] rounded-full pl-9 pr-3 py-2.5 outline-none text-xs focus:ring-2 focus:ring-[#3b7a24]/40"
-                  />
+                <div>
+                  <div className="relative">
+                    <Calendar className="w-3.5 h-3.5 absolute left-4 top-1/2 -translate-y-1/2 text-navy/40 pointer-events-none" />
+                    <input
+                      required
+                      type="date"
+                      min={getTodayDateString()}
+                      value={form.date}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        const err = validateAppointmentDate(val);
+                        if (err) {
+                          setDateError(err);
+                          setForm({ ...form, date: '' });
+                          return;
+                        }
+                        setDateError('');
+                        const pastTime = form.preferredTime && isTimeSlotPast(val, form.preferredTime);
+                        if (pastTime) {
+                          setTimeError('Selected time has already passed today. Please pick an upcoming slot.');
+                        } else {
+                          setTimeError('');
+                        }
+                        setForm({
+                          ...form,
+                          date: val,
+                          preferredTime: pastTime ? '' : form.preferredTime,
+                        });
+                      }}
+                      className={`w-full bg-[#f3f1fb] rounded-full pl-9 pr-3 py-2.5 outline-none text-xs ${
+                        dateError ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-[#3b7a24]/40'
+                      }`}
+                    />
+                  </div>
+                  {dateError && <span className="text-red-500 text-[10.5px] ml-3 mt-1 block font-medium">{dateError}</span>}
                 </div>
                 <div className="relative">
                   <Clock className="w-3.5 h-3.5 absolute left-4 top-1/2 -translate-y-1/2 text-navy/40" />
@@ -568,6 +625,42 @@ export default function BookingModal({ isOpen, onClose }) {
                     }`}
                   />
                 </div>
+              </div>
+
+              {/* Row 4: Preferred Time */}
+              <div className="mb-3">
+                <div className="relative">
+                  <Clock className="w-3.5 h-3.5 absolute left-4 top-1/2 -translate-y-1/2 text-navy/40 pointer-events-none" />
+                  <select
+                    required
+                    value={form.preferredTime}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setForm({ ...form, preferredTime: val });
+                      setTimeError(validateAppointmentTime(form.date, val, isMorningOnlyTest));
+                    }}
+                    className={`appearance-none w-full bg-[#f3f1fb] rounded-full pl-9 pr-9 py-2.5 outline-none text-xs ${
+                      form.preferredTime ? 'text-navy font-medium' : 'text-navy/50'
+                    } ${
+                      timeError ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-[#3b7a24]/40'
+                    }`}
+                  >
+                    <option value="">
+                      {availableTimeSlots.length === 0
+                        ? 'No slots remaining today — choose another date'
+                        : isMorningOnlyTest
+                          ? 'Preferred Time (7:00 AM – 10:00 AM) *'
+                          : 'Preferred Time (7:00 AM – 7:00 PM) *'}
+                    </option>
+                    {availableTimeSlots.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="w-3.5 h-3.5 absolute right-4 top-1/2 -translate-y-1/2 text-navy/40 pointer-events-none" />
+                </div>
+                {timeError && <span className="text-red-500 text-[10.5px] ml-3 mt-1 block font-medium">{timeError}</span>}
               </div>
 
               {/* ── Per-test Instructions Panel ── */}

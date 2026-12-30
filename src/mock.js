@@ -13,12 +13,12 @@ export const heroSlides = [
   {
     title: 'Services with Care\nCompassion & Conviction',
     desc: 'SPECT LAB is a proprietary organization started in the year 2001 by Dr. Shrikant Solav who holds a post graduate degree in medicine and nuclear medicine.',
-    image: '/hero1.jpg',
+    image: '/hero1.webp',
   },
   {
     title: 'Now Introducing Sequential FUSION PET MR',
     desc: 'The term “SPECT” stands for Single Photon Emission Computerized Tomography, which is the technology used in the practice of nuclear medicine.',
-    image: '/hero2.jpg',
+    image: '/hero2.webp',
   },
 ];
 
@@ -100,12 +100,12 @@ export const bookingTestsList = [
   'LUNG PERFUSION SCAN',
   'LUNG VENTILATION SCAN',
   'LIVER COLLOID SCAN',
-  'HEPATOBILLARY SCAN (HIDA)',
+  'HEPATOBILIARY SCAN (HIDA)',
   "MECKEL'S SCAN",
   'GI BLEED SCAN / RBC SCAN',
   'MIBG (conditions apply)',
   'BRAIN SPECT',
-  'GASTRIC EMPTING',
+  'GASTRIC EMPTYING',
   'G.E. REFLUX / MILK SCAN',
   'TESTICULAR SCAN FOR TORSION',
   'MUGA',
@@ -113,7 +113,7 @@ export const bookingTestsList = [
   'IODINE SCAN',
   'PHARMACOLOGICAL STRESS THALLIUM',
   'LYMPHOSCINTIGRAPHY',
-  'DACROSCINTIGRAPHY',
+  'DACRYOSCINTIGRAPHY',
   'Colonic Transit Time',
   'FDG Whole Body Pet',
   'Cardiac Pet',
@@ -124,7 +124,7 @@ export const bookingTestsList = [
   'FAPI PET Scan',
   'FLUORODOPA',
   'PENTIXAFOR PET SCAN',
-  'TRIVEHXEXIN',
+  'TRIVEHEXIN',
   'EXENDIN',
   'PET-CT IMAGING (FDG)',
   'PET-CT Imaging Procedure (FDG)'
@@ -228,9 +228,9 @@ export const doctors = [
 
 export const blogPosts = [
   { date: 'Jan – March 2015  Volume V • Issue I', category: 'Publication', title: 'Case 27: How to Avert False Negative FNAC with the Help of PET Scan?', excerpt: 'This case highlights the value of PET/CT in detecting malignancy when FNAC results are falsely negative. PET imaging identified metabolically active metastatic lesions that were later confirmed histologically, guiding accurate diagnosis and management.', image: '/services/PETCT.jpg' },
-  { date: 'Jan - Feb 2009', category: 'Research Update', title: 'PET in Bone infections', excerpt: 'A 32 years old gentleman complained of pain in the left hip and left thigh lasting several weeks. There was associated history of low grade fever. Plain radiograph shows minimal increase in density of the left femur.', image: '/petbone.jpg' },
-  { date: 'July - Aug 2008', category: 'Clinical Insights', title: 'Assessing the efficacy of chemotherapy in osteosarcoma', excerpt: 'An important aspect of PET-CTimaging is its objective value in determining the efficacy of chemotherapy. This case highlights the importance of PET scan over and above that of conventional imaging modality such as CTscan is assessing the treatment response of tumor', image: '/chemotherapy.jpg' },
-  { date: 'July - Aug 2009', category: 'Neurology', title: 'Not all multifocal lesions in a known malignancy are metastatic', excerpt: 'While on antitubercular treatment, he showed clinical improvement and a follow up PET scan revealed disappearance of pulmonary and splenic (Fig 18F) lesions and regression in lumbar vertebral lesion.', image: '/metastatic.jpg' },
+  { date: 'Jan - Feb 2009', category: 'Research Update', title: 'PET in Bone infections', excerpt: 'A 32 years old gentleman complained of pain in the left hip and left thigh lasting several weeks. There was associated history of low grade fever. Plain radiograph shows minimal increase in density of the left femur.', image: '/petbone.webp' },
+  { date: 'July - Aug 2008', category: 'Clinical Insights', title: 'Assessing the efficacy of chemotherapy in osteosarcoma', excerpt: 'An important aspect of PET-CTimaging is its objective value in determining the efficacy of chemotherapy. This case highlights the importance of PET scan over and above that of conventional imaging modality such as CTscan is assessing the treatment response of tumor', image: '/chemotherapy.webp' },
+  { date: 'July - Aug 2009', category: 'Neurology', title: 'Not all multifocal lesions in a known malignancy are metastatic', excerpt: 'While on antitubercular treatment, he showed clinical improvement and a follow up PET scan revealed disappearance of pulmonary and splenic (Fig 18F) lesions and regression in lumbar vertebral lesion.', image: '/metastatic.webp' },
   { date: 'scintillations Jan 2010', category: 'Case Study', title: 'Diagnosing skeletal fractures', excerpt: 'Plain radiograph is the first investigation to be performed so as to document skeletal fracture. In almost all the cases of displaced fractures it unmistakably clinches the diagnosis.', image: 'https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?w=900&h=600&fit=crop' }
 ];
 

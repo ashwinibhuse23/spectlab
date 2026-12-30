@@ -20,7 +20,7 @@ export default function Footer() {
             {/* NABH Accredited Badge Card */}
             <div className="inline-flex items-center gap-3.5 bg-white/15 hover:bg-white/20 backdrop-blur-md px-5 py-3.5 rounded-2xl border border-white/25 shadow-lg transition-all duration-300 group max-w-full sm:max-w-md">
               <div className="w-13 h-13 max-w-[52px] max-h-[52px] bg-white p-1 rounded-full flex items-center justify-center shrink-0 shadow-md border border-white/40">
-                <img src="/nabh.png" alt="NABH Accredited" className="w-full h-full object-contain rounded-full" />
+                <img src="/nabh.webp" alt="NABH Accredited" className="w-full h-full object-contain rounded-full" />
               </div>
               <div className="flex flex-col justify-center">
                 <p className="text-sm sm:text-[15px] font-extrabold tracking-wider text-white uppercase leading-tight">
@@ -100,7 +100,7 @@ export default function Footer() {
           <div className="lg:col-span-3 pt-2">
             <h4 className="font-display font-bold text-lg mb-5">Contact Info</h4>
             <ul className="space-y-3 text-white/70 text-sm">
-              <li className="flex items-start gap-3"><MapPin className="w-5 h-5 mt-0.5 text-white shrink-0" /> Sr. No. 268, Behind Crystal Honda Showroom, Near Mantri Alpine and DSK Toyota, Mumbai - Banglore Highway, Bavdhan, Pune - 411 021</li>
+              <li className="flex items-start gap-3"><MapPin className="w-5 h-5 mt-0.5 text-white shrink-0" /> Sr. No. 268, Behind Crystal Honda Showroom, Near Mantri Alpine and DSK Toyota, Mumbai - Bangalore Highway, Bavdhan, Pune - 411 021</li>
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 mt-0.5 text-white shrink-0" />
                 <div className="flex flex-col gap-1">
@@ -108,8 +108,14 @@ export default function Footer() {
                   <a href="tel:+918975758509" className="hover:text-[#3b7a24] transition-colors">+91-8975758509</a>
                 </div>
               </li>
-              <li className="flex items-start gap-3"><Mail className="w-5 h-5 mt-0.5 text-white shrink-0" /> drsolav1@gmail.com</li>
-              <li className="flex items-start gap-3"><Mail className="w-5 h-5 mt-0.5 text-white shrink-0" /> kiran.ayre@spectlab.com</li>
+              <li className="flex items-start gap-3">
+                <Mail className="w-5 h-5 mt-0.5 text-white shrink-0" />
+                <a href="mailto:drsolav1@gmail.com" className="hover:text-[#3b7a24] transition-colors">drsolav1@gmail.com</a>
+              </li>
+              <li className="flex items-start gap-3">
+                <Mail className="w-5 h-5 mt-0.5 text-white shrink-0" />
+                <a href="mailto:kiran.ayre@spectlab.com" className="hover:text-[#3b7a24] transition-colors">kiran.ayre@spectlab.com</a>
+              </li>
             </ul>
           </div>
         </div>

@@ -415,7 +415,7 @@ export default function Reviews() {
           </div>
 
           <h2 className="font-display font-extrabold text-[#0e1a6b] text-3xl md:text-4xl leading-tight mb-3">
-            Trusted by Hundreds of Patients
+            Trusted by Thousands of Patients
           </h2>
 
           <p className="text-[#0e1a6b]/80 text-[15px] md:text-[16px] max-w-lg mx-auto leading-relaxed">

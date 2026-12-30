@@ -48,7 +48,7 @@ const publicationsData = [
   },
    {
     title: "Localization of acute pyelonephritis in pyrexia of unknown origin using FDG PET/CT",
-    journal: "Nucl Med Biol",
+    journal: "Asia Ocean J Nucl Med Biol",
     details: "2020; 8(1)79-83. doi: 10.22038/aojnmb.2019.14242",
     icon: Droplets
   },
@@ -178,7 +178,7 @@ export default function PublicationsPage() {
         keywords="nuclear medicine research, medical publications, Dr Solav papers, PET-CT case reports, clinical studies, Spect lab Nuclear Medicine Services"
         canonical="/publications"
       />
-      <PageHeader title="Publications" subtitle="Real Stories, Real Outcomes" breadcrumbs={[{ label: 'Publications' }]} image="/Images/publicationHero.png" />
+      <PageHeader title="Publications" subtitle="Real Stories, Real Outcomes" breadcrumbs={[{ label: 'Publications' }]} image="/Images/publicationHero.webp" />
 
       <section className="pt-10 pb-20 lg:pt-16 lg:pb-28 bg-[#f8f9fa]">
         <div className="max-w-[1400px] mx-auto px-4 lg:px-8">

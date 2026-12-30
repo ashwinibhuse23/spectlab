@@ -12,21 +12,23 @@ const allNewsletters = [
     title: 'Scintillations',
     volume: 'V',
     issue: 'I',
-    date: 'Jan - March 2015',
+    date: 'April - June 2010',
     year: '2015',
-    image: '/newsletter.jpg',
+    image: '/newsletter.webp',
     description: 'Latest updates on PET-CT advancements, clinical cases, research highlights and news from SpectLab Nuclear Medicine Services.',
     pdf: '/pdf/Volume V Issue I Jan - March 2015.pdf',
     size: '5.8 MB',
     isLatest: true
   },
-  { id: 2, title: 'Scintillations', volume: '', issue: '', date: 'Jan - Feb 2009', year: '2009', image: '/newsletter.jpg', pdf: '/pdf/Jan - Feb 2009.pdf' },
-  { id: 3, title: 'Scintillations', volume: '', issue: '', date: 'January - March 2010', year: '2010', image: '/newsletter.jpg', pdf: '/pdf/January - March 2010.pdf' },
-  { id: 4, title: 'Scintillations', volume: '', issue: '', date: 'July - Aug 2008', year: '2008', image: '/newsletter.jpg', pdf: '/pdf/July - Aug 2008.pdf' },
-  { id: 5, title: 'Scintillations', volume: '', issue: '', date: 'July - Aug 2009', year: '2009', image: '/newsletter.jpg', pdf: '/pdf/July - Aug 2009.pdf' },
-  { id: 6, title: 'Scintillations', volume: '', issue: '', date: 'Scintillations', year: '', image: '/newsletter.jpg', pdf: '/pdf/scintillations.pdf' },
-  { id: 7, title: 'Scintillations', volume: '', issue: '', date: 'scintillations Jan 2010', year: '2010', image: '/newsletter.jpg', pdf: '/pdf/scintillations Jan 2010.pdf' },
-  { id: 8, title: 'Scintillations', volume: '', issue: '', date: 'scintillations vol i issue 2', year: '', image: '/newsletter.jpg', pdf: '/pdf/scintillations vol i issue 2.pdf' },
+
+  { id: 3, title: 'Scintillations', volume: '', issue: '', date: 'January - March 2010', year: '2010', image: '/newsletter3.png', pdf: '/pdf/January - March 2010.pdf' },
+  { id: 2, title: 'Scintillations', volume: '', issue: '', date: 'Jan - Feb 2009', year: '2009', image: '/newsletter2.png', pdf: '/pdf/Jan - Feb 2009.pdf' },
+  
+ 
+  { id: 5, title: 'Scintillations', volume: '', issue: '', date: 'July - Aug 2009', year: '2009', image: '/newsletter5.png', pdf: '/pdf/July - Aug 2009.pdf' },
+  { id: 6, title: 'Scintillations', volume: '', issue: '', date: 'May - June 2009', year: '', image: '/newsletter6.png', pdf: '/pdf/scintillations.pdf' },
+   { id: 4, title: 'Scintillations', volume: '', issue: '', date: 'July - Aug 2008', year: '2008', image: '/newsletter4.png', pdf: '/pdf/July - Aug 2008.pdf' },
+  
 ];
 
 export default function NewsLetterPage() {
@@ -66,7 +68,7 @@ export default function NewsLetterPage() {
         title="Newsletter Library"
         subtitle="Stay Informed"
         breadcrumbs={[{ label: 'Newsletter' }]}
-        image="/Images/newsletterHero.png"
+        image="/Images/newsletterHero.webp"
       />
 
       <div className="bg-[#f8faf9] min-h-screen pt-8 pb-16 lg:pt-10 lg:pb-24 relative overflow-hidden">

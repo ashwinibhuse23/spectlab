@@ -7,14 +7,14 @@ const mainServices = [
   {
     name: 'PET CT Scan',
     desc: 'Advanced functional imaging combined with detailed anatomical precision for accurate diagnosis and staging.',
-    img: '/petctscan.png',
+    img: '/petctscan.webp',
     link: '/services',
     state: { targetTab: 'pet' }
   },
   {
     name: 'Nuclear Scan',
     desc: 'Comprehensive nuclear medicine studies for precise functional evaluation of various organ systems.',
-    img: '/nuclearscan.png',
+    img: '/nuclearscan.webp',
     link: '/services',
     state: { targetTab: 'nuclear' }
   },

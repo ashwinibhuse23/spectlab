@@ -97,7 +97,7 @@ const getEmailWrapper = (title, content) => `
 <body>
   <div class="card">
     <div class="header">
-      <h1>Spect Lab Nuclear Medicine Services</h1>
+      <h1>SPECTLAB Nuclear Medicine Services</h1>
       <p>${title}</p>
       <span class="badge">NABH ACCREDITED</span>
     </div>
@@ -105,7 +105,7 @@ const getEmailWrapper = (title, content) => `
       ${content}
     </div>
     <div class="footer">
-      This is an automated notification from the Spect Lab Nuclear Medicine Services website.<br>
+      This is an automated notification from the  SPECTLAB Nuclear Medicine Services website.<br>
       Sr. No. 268, Behind Crystal Honda Showroom, Bavdhan, Pune - 411021
     </div>
   </div>
@@ -148,7 +148,7 @@ app.post(['/api/contact', '/contact'], async (req, res) => {
     `;
 
     const mailOptions = {
-      from: `"Spect Lab Website" <${process.env.SMTP_USER || 'noreply@spectlab.com'}>`,
+      from: `"SPECTLAB Website" <${process.env.SMTP_USER || 'noreply@spectlab.com'}>`,
       to: recipient,
       replyTo: email,
       subject: `New Contact Inquiry: ${name}${scan ? ` (${scan})` : ''}`,
@@ -202,7 +202,7 @@ app.post(['/api/appointment', '/appointment'], async (req, res) => {
     `;
 
     const mailOptions = {
-      from: `"Spect Lab Website" <${process.env.SMTP_USER || 'noreply@spectlab.com'}>`,
+      from: `"SPECTLAB Website" <${process.env.SMTP_USER || 'noreply@spectlab.com'}>`,
       to: recipient,
       replyTo: email,
       subject: `New Appointment Booking: ${name} - ${tests || 'Consultation'}`,

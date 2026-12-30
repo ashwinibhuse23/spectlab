@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import './App.css';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -8,7 +8,6 @@ import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
-import DoctorsPage from './pages/DoctorsPage';
 import PublicationsPage from './pages/PublicationsPage';
 import NewsLetterPage from './pages/NewsLetterPage';
 import GalleryPage from './pages/GalleryPage';
@@ -18,8 +17,6 @@ import NotFoundPage from './pages/NotFoundPage';
 import WhatsAppButton from './components/WhatsAppButton';
 import NabhBadge from './components/NabhBadge';
 import ScansPage from './pages/ScansPage';
-import BlogPage from './pages/BlogPage';
-import CaseStudiesPage from './pages/CaseStudiesPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsAndConditionsPage from './pages/TermsAndConditionsPage';
 
@@ -60,17 +57,22 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
-          <Route path="/doctors" element={<DoctorsPage />} />
           <Route path="/publications" element={<PublicationsPage />} />
           <Route path="/newsletter" element={<NewsLetterPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/appointment" element={<AppointmentPage />} />
           <Route path="/services/scans" element={<ScansPage />} />
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/case-studies" element={<CaseStudiesPage />} />
+          <Route path="/blog" element={<Navigate to="/" replace />} />
+          <Route path="/blog/*" element={<Navigate to="/" replace />} />
+          <Route path="/case-studies" element={<Navigate to="/" replace />} />
+          <Route path="/case-studies/*" element={<Navigate to="/" replace />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-and-conditions" element={<TermsAndConditionsPage />} />
+          <Route path="/doctors" element={<Navigate to="/" replace />} />
+          <Route path="/doctors/*" element={<Navigate to="/" replace />} />
+          <Route path="/doctos" element={<Navigate to="/" replace />} />
+          <Route path="/doctos/*" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

@@ -18,116 +18,141 @@ const nuclearServices = [
   {
     title: 'DTPA / EC (MAG-3) RENOGRAM SCAN',
     description: 'Evaluation of renal blood flow, glomerular function & tubular drainage to detect urinary obstruction.',
-    image: '/services/DTPA RENAL SCAN_result.png',
+    image: '/services/DTPA RENAL SCAN_result.webp',
     link: '/services/scans#dtparenal-scan',
   },
   {
     title: 'DMSA RENAL SCAN (CORTICAL FUNCTION)',
     description: 'Diagnosis of acute pyelonephritis. Diagnosis of renal scarring.',
-    image: '/services/DMSA RENAL SCAN_result.png',
+    image: '/services/DMSA RENAL SCAN_result.webp',
     link: '/services/scans#dmsarenal-scan',
   },
   {
     title: 'BONE SCAN',
     description: 'Detection of bone metastases, infections, fractures, and other bone abnormalities.',
-    image: '/services/Bone Scans_result.png',
+    image: '/services/Bone Scans_result.webp',
     link: '/services/scans#bone-scan',
   },
   {
     title: 'THALLIUM SCAN',
     description: 'Diagnosis of coronary artery disease. Evaluation of blood flow to the heart muscle.',
-    image: '/services/THALLIUM SCAN_result.png',
+    image: '/services/THALLIUM SCAN_result.webp',
     link: '/services/scans#thallium-scan',
   },
   {
     title: "MECKEL'S DIVERTICULUM IMAGING",
     description: "Detection and localization of Meckel's diverticulum.",
-    image: '/services/MECKEL\'S DIVERTICULUM IMAGING_result.png',
+    image: '/services/MECKEL\'S DIVERTICULUM IMAGING_result.webp',
     link: '/services/scans#meckels-diverticulum',
   },
   {
     title: 'MILK SCAN (GE REFLUX)',
     description: 'Detection of gastroesophageal reflux in infants.',
-    image: '/services/MILK SCAN (GE REFLUX)_result.jpg',
+    image: '/services/MILK SCAN (GE REFLUX)_result.webp',
     link: '/services/scans#milk-scan',
   },
   {
     title: 'PARATHYROID SCAN',
     description: 'Evaluation of primary or secondary hyperparathyroidism.',
-    image: '/services/PARATHYROID SCAN_result.png',
+    image: '/services/PARATHYROID SCAN_result.webp',
     link: '/services/scans#parathyroid-scan',
   },
   {
     title: 'MUGA SCAN',
     description: 'Evaluation of heart function and ejection fraction.',
-    image: '/services/MUGA SCAN_result.png',
+    image: '/services/MUGA SCAN_result.webp',
     link: '/services/scans#muga-scan',
   },
   {
     title: 'MIBG SCAN',
     description: 'Pheochromocytoma. Neuroblastoma. Testicular Scan. Lymphoscintigraphy.',
-    image: '/services/MIBG SCAN_result.png',
+    image: '/services/MIBG SCAN_result.webp',
     link: '/services/scans#mibg-scan',
   },
   {
     title: 'DIRECT CYSTOGRAM',
     description: 'To rule out VU (Vesico-Ureteral) Reflux.',
-    image: '/services/DIRECT CYSTOGRAM_result.png',
+    image: '/services/DIRECT CYSTOGRAM_result.webp',
     link: '/services/scans#direct-cystogram',
   },
   {
     title: 'RADIO IODINE THERAPY',
     description: 'Treatment for hyperthyroidism and thyroid cancer using Radioactive Iodine I-131.',
-    image: '/services/RADIO IODINE THERAPY_result.png',
+    image: '/services/RADIO IODINE THERAPY_result.webp',
     link: '/services/scans#radioiodine-therapy',
   },
   {
     title: 'POST CAPTOPRIL RENOGRAM',
     description: 'Evaluation of renovascular hypertension and kidney asymmetry.',
-    image: '/services/CAPTOPRIL RENAL SCAN_result.jpg',
+    image: '/services/CAPTOPRIL RENAL SCAN_result.webp',
     link: '/services/scans#captoprilrenal-scan',
   },
   {
     title: 'DACRYOSCINTIGRAPHY',
     description: 'For assessing the patency of nasolacrymal duct in patients having epiphora.',
-    image: '/services/DACRYOSCINTIGRAPHY_result.png',
+    image: '/services/DACRYOSCINTIGRAPHY_result.webp',
     link: '/services/scans#dacryoscintigraphy',
   },
   {
     title: 'BRAIN SPECT (CEREBRAL PERFUSION SCAN)',
     description: "Alzheimer's disease. Differential diagnosis of various forms of dementia. Detection of epileptogenic foci.",
-    image: '/services/BRAIN SPECT_result.png',
+    image: '/services/BRAIN SPECT_result.webp',
     link: '/services/scans#brain-spect',
   },
   {
     title: 'LYMPHOSCINTIGRAPHY',
     description: 'Interdigital with no side or after effects.',
-    image: '/services/LYMPHOSCINTIGRAPHY_result.png',
+    image: '/services/LYMPHOSCINTIGRAPHY_result.webp',
     link: '/services/scans#lymphoscintigraphy',
   },
   {
     title: 'COLLOID LIVER SCAN',
     description: 'Assessment of liver size, function, and detection of diffuse liver diseases.',
-    image: '/services/COLLOID LIVER SCAN_result.jpg',
+    image: '/services/COLLOID LIVER SCAN_result.webp',
     link: '/services/scans#colloidliver-scan',
   },
   {
     title: 'I-131 WHOLE BODY SCAN',
     description: 'Detection of residual thyroid tissue and local or distant mets after total thyroidectomy for Ca thyroid.',
-    image: '/services/WHOLE BODY SCAN_result.png',
+    image: '/services/WHOLE BODY SCAN_result.webp',
     link: '/services/scans#wholebody-scan',
   },
   {
     title: 'RBC BLOOD POOL SCAN/GI BLEED SCAN',
     description: 'Liver hemangiomas. Detection and localization of gastrointestinal bleeding. ',
-    image: '/services/RBC BLOOD_result.png',
+    image: '/services/RBC BLOOD_result.webp',
     link: '/services/scans#rbcbloodpool-scan',
   },
   {
     title: 'HEPATOBILIARY SCINTIGRAPHY (HIDA SCAN)',
     description: 'Evaluation of suspected acute cholecystitis. Congenital abnormalities of biliary tract disorders.',
-    image: '/services/Hepatobiliary_result.png',
+    image: '/services/Hepatobiliary_result.webp',
     link: '/services/scans#hepatobiliary-scintigraphy',
+  },
+  {
+    title: 'LUNG PERFUSION SCAN',
+    description: 'Evaluation of pulmonary blood flow to detect pulmonary embolism and lung perfusion defects.',
+    link: '/appointment',
+  },
+  {
+    title: 'LUNG VENTILATION SCAN',
+    description: 'Assessment of airflow distribution in the lungs, commonly paired with perfusion imaging.',
+    link: '/appointment',
+  },
+  {
+    title: 'GASTRIC EMPTING',
+    description: 'Measurement of stomach emptying rate for diagnosing gastroparesis and motility disorders.',
+    link: '/appointment',
+  },
+  {
+    title: 'TESTICULAR SCAN FOR TORSION',
+    description: 'Rapid nuclear imaging to differentiate testicular torsion from epididymo-orchitis.',
+    link: '/appointment',
+  },
+  {
+    title: 'COLONIC TRANSIT TIME',
+    description: 'Evaluation of colon motility and transit time in patients with chronic constipation.',
+    link: '/appointment',
   }
 ];
 
@@ -135,74 +160,79 @@ const petServices = [
   {
     title: 'PET-CT IMAGING (FDG)',
     description: 'Detects cancer, determines spread, and evaluates treatment response.',
-    image: '/services/PETCT_result.jpg',
+    image: '/services/PETCT_result.webp',
     link: '/services/scans#petct-imaging',
   },
   {
     title: 'Gallium-68 PSMA Scan',
     description: 'To detect occult prostate cancer. To determine its spread.',
-    image: '/services/Gallium_result.png',
+    image: '/services/Gallium_result.webp',
     link: '/services/scans#gallium68psma-scan',
   },
   {
     title: 'Gallium-68 OCTREOTIDE /DOTA/SOMATOSTATIN Scan',
     description: 'Nuclear medicine imaging study used to detect and evaluate neuroendocrine tumors that express somatostatin receptors.',
-    image: '/services/OCTREOTIDE_result.png',
+    image: '/services/OCTREOTIDE_result.webp',
     link: '/services/scans#gallium68octreotide-scan',
   },
   {
     title: 'F-18 FDG PET CT Scan',
     description: 'Advanced high-resolution PET-CT imaging using F-18 FDG tracer for cancer detection, tumor staging, evaluating metabolic activity, and monitoring treatment response.',
-    image: '/services/F-18.png',
+    image: '/services/F-18.webp',
     link: '/services/scans#f18-fdg-petct',
   },
   {
     title: 'Ga68 PSMA PET CT Scan',
     description: 'Targeted prostate-specific membrane antigen (PSMA) molecular imaging for highly accurate prostate cancer detection, nodal staging, and recurrence mapping.',
-    image: '/services/Ga68.png',
+    image: '/services/Ga68.webp',
     link: '/services/scans#ga68-psma-petct',
   },
   {
     title: 'Ga68 DOTA PET CT Scan',
     description: 'Somatostatin receptor PET CT study for precise localization, staging, and PRRT treatment candidacy evaluation in neuroendocrine tumors (NETs).',
-    image: '/services/DOTA PET CT.png',
+    image: '/services/DOTA PET CT.webp',
     link: '/services/scans#ga68-dota-petct',
   },
   {
     title: 'Cardiac PET Scan',
     description: 'Gold-standard myocardial perfusion and viability imaging to evaluate hibernating myocardium, coronary artery disease, and cardiac blood flow.',
-    image: '/services/Cardiac.png',
+    image: '/services/Cardiac.webp',
     link: '/services/scans#cardiac-pet',
   },
   {
     title: 'FAPI PET CT Scan',
     description: 'Fibroblast Activation Protein Inhibitor (FAPI) PET CT targeting tumor stroma for enhanced visualization of epithelial carcinomas and complex solid tumors.',
-    image: '/services/FAPI PET CT.png',
+    image: '/services/FAPI PET CT.webp',
     link: '/services/scans#fapi-pet',
   },
   {
     title: 'F-18 FDOPA PET CT Scan',
     description: 'Specialized neuro-imaging tracer for evaluating parkinsonian movement disorders, brain gliomas, and neuroendocrine neoplasms.',
-    image: '/services/F-18 FDOPA.png',
+    image: '/services/F-18 FDOPA.webp',
     link: '/services/scans#f18-fdopa-petct',
   },
   {
     title: 'Trivehexin PET CT Scan',
     description: 'Novel αvβ6-integrin targeted radiotracer providing breakthrough molecular imaging for pancreatic ductal adenocarcinoma and head & neck cancers.',
-    image: '/services/Trivehexin PET CT.png',
+    image: '/services/Trivehexin PET CT.webp',
     link: '/services/scans#trivehexin-pet',
   },
   {
     title: 'Exendin PET CT Scan',
     description: 'GLP-1 receptor-targeted PET imaging for precise localization of insulinomas and benign or malignant pancreatic islet cell tumors.',
-    image: '/services/Exendin PET CT.png',
+    image: '/services/Exendin PET CT.webp',
     link: '/services/scans#exendin-pet',
   },
   {
     title: 'Fusion PET MRI',
     description: 'State-of-the-art sequential multimodality PET-MRI fusion combining high soft-tissue contrast MRI with PET metabolic imaging for superior diagnostic accuracy.',
-    image: '/services/Fusion PET MRI.png',
+    image: '/services/Fusion PET MRI.webp',
     link: '/services/scans#fusion-pet-mri',
+  },
+  {
+    title: 'PENTIXAFOR PET SCAN',
+    description: 'CXCR4-targeted molecular PET imaging for hematologic malignancies, multiple myeloma, and neuroendocrine tumors.',
+    link: '/appointment',
   },
 ];
 
@@ -210,25 +240,25 @@ const therapyServices = [
   {
     title: 'TARGETED RADIONUCLIDE THERAPY',
     description: 'Precision treatment delivering radiation directly to cancer cells while minimizing damage to healthy tissue.',
-    image: '/services/TARGETED RADIONUCLIDE.png',
+    image: '/services/TARGETED RADIONUCLIDE.webp',
     link: '/services/scans#targeted-radionuclide-therapy',
   },
   {
     title: 'MIBG THERAPY',
     description: 'Targeted radionuclide therapy for neuroblastoma, advanced pheochromocytoma, paraganglioma, and carcinoid tumors.',
-    image: '/services/MIBG THERAPY.png',
+    image: '/services/MIBG THERAPY.webp',
     link: '/services/scans#mibg-therapy',
   },
   {
     title: 'LU-177 PSMA RADIOLIGAND THERAPY',
     description: 'Precision radioligand therapy targeting PSMA for metastatic castration-resistant prostate cancer (mCRPC).',
-    image: '/services/LU-177 PSMA.png',
+    image: '/services/LU-177 PSMA.webp',
     link: '/services/scans#lu177-psma-therapy',
   },
   {
     title: 'LU-177 DOTATATE THERAPY (PRRT)',
     description: 'Targeted peptide radio receptor therapy for gastroenteropancreatic neuroendocrine tumors (GEP-NETs).',
-    image: '/services/LU-177 DOTATATE.png',
+    image: '/services/LU-177 DOTATATE.webp',
     link: '/services/scans#lu177-dotatate-therapy',
   },
 ];
@@ -485,38 +515,84 @@ export default function ServicesPage() {
       setTimeout(scrollToGrid, 500);
     } else if (location.state?.targetScan) {
       const targetScanRaw = location.state.targetScan;
-      const targetScan = targetScanRaw.toLowerCase();
-      
+      const targetScan = targetScanRaw.toLowerCase().trim();
+      const normalize = (str) => str.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const normalizedTarget = normalize(targetScanRaw);
+
+      // Explicit aliases mapping search dropdown names to exact service card titles
+      const scanAliases = {
+        'radioiodineablation08mci': 'RADIO IODINE THERAPY',
+        'radioiodineablation10mci': 'RADIO IODINE THERAPY',
+        'radioiodineablation12mci': 'RADIO IODINE THERAPY',
+        'radioiodineablation100mci': 'RADIO IODINE THERAPY',
+        'captoprilrenalscan': 'POST CAPTOPRIL RENOGRAM',
+        'baselinerenalscan': 'POST CAPTOPRIL RENOGRAM',
+        'captoprilrenalscanandbaseline': 'POST CAPTOPRIL RENOGRAM',
+        'dtparenalscan': 'DTPA / EC (MAG-3) RENOGRAM SCAN',
+        'ecrenalscan': 'DTPA / EC (MAG-3) RENOGRAM SCAN',
+        'dmsarenal': 'DMSA RENAL SCAN (CORTICAL FUNCTION)',
+        'vurstudymcu': 'DIRECT CYSTOGRAM',
+        'livercolloidscan': 'COLLOID LIVER SCAN',
+        'hepatobillaryscanhida': 'HEPATOBILIARY SCINTIGRAPHY (HIDA SCAN)',
+        'meckelsscan': "MECKEL'S DIVERTICULUM IMAGING",
+        'gibleedscanrbcscan': 'RBC BLOOD POOL SCAN/GI BLEED SCAN',
+        'mibgconditionsapply': 'MIBG SCAN',
+        'gerefluxmilkscan': 'MILK SCAN (GE REFLUX)',
+        'iodinescan': 'I-131 WHOLE BODY SCAN',
+        'pharmacologicalstressthallium': 'THALLIUM SCAN',
+        'dacroscintigraphy': 'DACRYOSCINTIGRAPHY',
+        'fdgwholebodypet': 'PET-CT IMAGING (FDG)',
+        'petctimagingprocedurefdg': 'PET-CT IMAGING (FDG)',
+        'cardiacpet': 'Cardiac PET Scan',
+        'neurologybrainpet': 'F-18 FDOPA PET CT Scan',
+        'ga68dotascanbyappointment': 'Ga68 DOTA PET CT Scan',
+        'ga68psmascan': 'Ga68 PSMA PET CT Scan',
+        'fapipetscan': 'FAPI PET CT Scan',
+        'fluorodopa': 'F-18 FDOPA PET CT Scan',
+        'trivehxexin': 'Trivehexin PET CT Scan',
+        'exendin': 'Exendin PET CT Scan',
+        'anesthesiologist': 'PET-CT IMAGING (FDG)',
+      };
+
+      const aliasedTitle = scanAliases[normalizedTarget];
+
+      const findInList = (list) => {
+        if (aliasedTitle) {
+          const exactAlias = list.find((s) => s.title === aliasedTitle);
+          if (exactAlias) return exactAlias;
+        }
+        return list.find((s) => {
+          const t = s.title.toLowerCase();
+          const nt = normalize(s.title);
+          return t === targetScan || nt === normalizedTarget || t.includes(targetScan) || targetScan.includes(t) || nt.includes(normalizedTarget) || normalizedTarget.includes(nt);
+        });
+      };
+
       let matchedService = null;
       let matchedTab = 'nuclear';
 
-      // 1. Search in petServices first
-      const foundPet = petServices.find(s => 
-        s.title.toLowerCase().includes(targetScan) || 
-        targetScan.includes(s.title.toLowerCase()) ||
-        s.title.toLowerCase().replace(/[^a-z0-9]/g, '').includes(targetScan.replace(/[^a-z0-9]/g, ''))
-      );
+      const foundPet = findInList(petServices);
+      const foundTherapy = findInList(therapyServices);
+      const foundNuclear = findInList(nuclearServices);
 
-      if (foundPet || targetScan.includes('pet') || targetScan.includes('fdg') || targetScan.includes('gallium') || targetScan.includes('psma') || targetScan.includes('dota') || targetScan.includes('cardiac') || targetScan.includes('fapi') || targetScan.includes('fdopa') || targetScan.includes('trivehexin') || targetScan.includes('exendine') || targetScan.includes('mri')) {
-        matchedService = foundPet || petServices[0];
+      if (foundPet) {
+        matchedService = foundPet;
         matchedTab = 'pet';
-      }
-      // 2. Search in therapyServices
-      else if (targetScan.includes('therapy') || targetScan.includes('prrt') || targetScan.includes('radionuclide')) {
-        matchedService = therapyServices.find(s => s.title.toLowerCase().includes(targetScan) || targetScan.includes(s.title.toLowerCase())) || therapyServices[0];
+      } else if (foundTherapy) {
+        matchedService = foundTherapy;
         matchedTab = 'therapy';
-      }
-      // 3. Search in nuclearServices
-      else {
-        matchedService = nuclearServices.find(s => 
-          s.title.toLowerCase().includes(targetScan) || targetScan.includes(s.title.toLowerCase())
-        );
-        if (matchedService) {
-          matchedTab = 'nuclear';
-        } else {
-          matchedService = nuclearServices[0];
-          matchedTab = 'nuclear';
-        }
+      } else if (foundNuclear) {
+        matchedService = foundNuclear;
+        matchedTab = 'nuclear';
+      } else if (targetScan.includes('pet') || targetScan.includes('fdg') || targetScan.includes('gallium') || targetScan.includes('psma') || targetScan.includes('dota') || targetScan.includes('cardiac') || targetScan.includes('fapi') || targetScan.includes('fdopa') || targetScan.includes('trivehexin') || targetScan.includes('exendin') || targetScan.includes('mri')) {
+        matchedService = petServices[0];
+        matchedTab = 'pet';
+      } else if (targetScan.includes('therapy') || targetScan.includes('prrt') || targetScan.includes('radionuclide')) {
+        matchedService = therapyServices[0];
+        matchedTab = 'therapy';
+      } else {
+        matchedService = nuclearServices[0];
+        matchedTab = 'nuclear';
       }
 
       if (matchedService) {
@@ -560,7 +636,7 @@ export default function ServicesPage() {
       <PageHeader
         title="Our  Services"
         subtitle="We'll Help You Manage a Range of Conditions."
-        image="/Images/servicesHero.png"
+        image="/Images/servicesHero.webp"
       />
 
       {/* ── Intro Section ── */}
@@ -591,7 +667,7 @@ export default function ServicesPage() {
           >
             <p>
               Nuclear Medicine is a medical speciality that uses small amounts of radioactive
-              materials, known as radiopharmaceuticals, for diagnostic, therapeutic, purposes.
+              materials, known as radiopharmaceuticals, for diagnostic, therapeutic purposes.
             </p>
             <p>
               These radiopharmaceuticals are specific for the organ, tumour or tissue desired to be studied. Once injected into a patient these radiopharmaceuticals localise in the area of interest, which is then imaged using a special camera. Highly simplified, it is something like taking an X-ray from the inside-out. Nuclear Medicine provides unique information about both structure and function of nearly every human organ. It is the ability to characterise and quantify physiologic function that makes nuclear medicine different from an X-ray / CT or MRI. As radiopharmaceuticals become more sophisticated, it is becoming possible to see inside of human beings at the molecular level.

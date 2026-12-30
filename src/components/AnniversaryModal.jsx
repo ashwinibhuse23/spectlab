@@ -67,7 +67,7 @@ export default function AnniversaryModal() {
                 <div className="h-6 sm:h-7 w-px bg-slate-300/70 shrink-0 mx-0.5" />
                 <div className="flex items-center gap-1.5 bg-white border border-slate-200/90 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full shadow-2xs shrink-0">
                   <img
-                    src="/nabh.png"
+                    src="/nabh.webp"
                     alt="NABH Accredited"
                     className="h-5 w-5 sm:h-5.5 sm:w-5.5 object-contain shrink-0"
                   />
@@ -91,7 +91,7 @@ export default function AnniversaryModal() {
             {/* Center Visual: Complete 3D Golden Circle & Flowing Silk Ribbons */}
             <div className="relative z-10 w-full flex justify-center -mt-1 sm:-mt-2">
               <img
-                src="/anniversary-ribbon-seamless.png"
+                src="/anniversary-ribbon-seamless.webp"
                 alt="25 Years of Services "
                 className="w-full max-h-[175px] sm:max-h-[200px] md:max-h-[220px] object-contain select-none pointer-events-none"
               />

@@ -5,20 +5,20 @@ import { ZoomIn, X } from 'lucide-react';
 import { gsap } from 'gsap';
 
 const galleryImages = [
-  { src: '/Gallery Images/portfolio-1.jpg', alt: 'Gallery Image 1' },
-  { src: '/Gallery Images/portfolio-2.jpg', alt: 'Gallery Image 2' },
-  { src: '/Gallery Images/portfolio-3.jpg', alt: 'Gallery Image 3' },
-  { src: '/Gallery Images/portfolio-4.jpg', alt: 'Gallery Image 4' },
-  { src: '/Gallery Images/portfolio-5.jpg', alt: 'Gallery Image 5' },
-  { src: '/Gallery Images/portfolio-6.jpg', alt: 'Gallery Image 6' },
-  { src: '/Gallery Images/portfolio-7.jpg', alt: 'Gallery Image 7' },
-  { src: '/Gallery Images/portfolio-8.jpg', alt: 'Gallery Image 8' },
-  { src: '/Gallery Images/portfolio-9.jpg', alt: 'Gallery Image 9' },
-  { src: '/Gallery Images/portfolio-10.jpg', alt: 'Gallery Image 10' },
-  { src: '/Gallery Images/portfolio-11.jpg', alt: 'Gallery Image 11' },
-  { src: '/Gallery Images/portfolio-12.jpg', alt: 'Gallery Image 12' },
-  { src: '/Gallery Images/portfolio-13.jpg', alt: 'Gallery Image 13' },
-  { src: '/Gallery Images/portfolio-14.jpg', alt: 'Gallery Image 14' }
+  { src: '/Gallery Images/portfolio-1.webp', alt: 'Gallery Image 1' },
+  { src: '/Gallery Images/portfolio-2.webp', alt: 'Gallery Image 2' },
+  { src: '/Gallery Images/portfolio-3.webp', alt: 'Gallery Image 3' },
+  { src: '/Gallery Images/portfolio-4.webp', alt: 'Gallery Image 4' },
+  { src: '/Gallery Images/portfolio-5.webp', alt: 'Gallery Image 5' },
+  { src: '/Gallery Images/portfolio-6.webp', alt: 'Gallery Image 6' },
+  { src: '/Gallery Images/portfolio-7.webp', alt: 'Gallery Image 7' },
+  { src: '/Gallery Images/portfolio-8.webp', alt: 'Gallery Image 8' },
+  { src: '/Gallery Images/portfolio-9.webp', alt: 'Gallery Image 9' },
+  { src: '/Gallery Images/portfolio-10.webp', alt: 'Gallery Image 10' },
+  { src: '/Gallery Images/portfolio-11.webp', alt: 'Gallery Image 11' },
+  { src: '/Gallery Images/portfolio-12.webp', alt: 'Gallery Image 12' },
+  { src: '/Gallery Images/portfolio-13.webp', alt: 'Gallery Image 13' },
+  { src: '/Gallery Images/portfolio-14.webp', alt: 'Gallery Image 14' }
 
 
 
@@ -52,7 +52,7 @@ export default function GalleryPage() {
       <PageHeader
         title="Our Gallery"
         subtitle="Explore Our Facilities and Equipment"
-        image="/Images/galleryHero.png"
+        image="/Images/galleryHero.webp"
         breadcrumbs={[{ label: 'Gallery' }]}
         pb="pb-4 sm:pb-5 lg:pb-6"
       />

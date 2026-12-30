@@ -3,16 +3,14 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Phone, ChevronLeft, ChevronRight, Check, Search, HelpCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { heroSlides, services } from '../mock';
-import BookingModal from './BookingModal';
 
 const heroImages = [
-  process.env.PUBLIC_URL + '/hero1.png',
-  process.env.PUBLIC_URL + '/hero2.png',
+  process.env.PUBLIC_URL + '/hero1.webp',
+  process.env.PUBLIC_URL + '/hero2.webp',
 ];
 
 export default function Hero() {
   const [active, setActive] = useState(0);
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -27,8 +25,6 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative z-20 pt-20 sm:pt-24 lg:pt-28 pb-6 sm:pb-8 lg:pb-10 bg-[#f3f1fb]">
-      <BookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-      
       <div className="max-w-[1920px] mx-auto px-3 md:px-4 lg:px-5">
         <div className="relative rounded-[20px] sm:rounded-[32px] min-h-[480px] sm:min-h-[530px] lg:min-h-[580px] bg-white flex flex-col justify-center">
           {/* Background image */}
@@ -67,12 +63,12 @@ export default function Hero() {
               </motion.h1>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.8 }} className="flex flex-col items-start gap-4 sm:gap-5 mt-6 sm:mt-8">
                 <div className="flex flex-row flex-wrap items-center gap-3 sm:gap-4 mt-2 sm:mt-4">
-                  <button onClick={() => setIsModalOpen(true)} className="group inline-flex items-center gap-3 bg-gradient-to-r from-[#3b7a24] via-[#32691e] to-[#255417] text-white font-display font-bold pl-6 pr-2 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg shadow-[#3b7a24]/25 hover:shadow-[#3b7a24]/40 border border-white/20 active:scale-95">
+                  <Link to="/appointment" className="group inline-flex items-center gap-3 bg-gradient-to-r from-[#3b7a24] via-[#32691e] to-[#255417] text-white font-display font-bold pl-6 pr-2 py-2 rounded-full transition-all duration-300 hover:scale-105 shadow-lg shadow-[#3b7a24]/25 hover:shadow-[#3b7a24]/40 border border-white/20 active:scale-95">
                     <span className="text-sm sm:text-base tracking-wide">Book Appointment</span>
                     <span className="w-9 h-9 rounded-full bg-white text-[#3b7a24] flex items-center justify-center group-hover:rotate-45 transition-transform duration-300 shrink-0 shadow-sm">
                       <ArrowRight className="w-4 h-4" />
                     </span>
-                  </button>
+                  </Link>
                   
                   <div className="relative">
                     <div className="group flex items-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-display font-bold pl-5 pr-1.5 py-1.5 rounded-full transition-colors focus-within:bg-white/20">

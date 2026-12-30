@@ -346,7 +346,7 @@ export const scansData = [
     "title": "HIGH DOSE RADIOIODINE THERAPY",
     "prerequisites": "Low iodine diet three weeks before therapy.\nPatient should discontinue thyroid medication for 2-4 weeks before therapy.\nTSH and Thyroglobulin plain blood reports are required before therapy.",
     "timeRequired": "Needs admission for 1-3 days duration depends on the amount of administered dose",
-    "procedure": "Oral administration of 50/100/150/200/250 mci as prescribed",
+    "procedure": "Oral administration of 8/10/12/100 mci as prescribed",
     "indications": [
       "Thyroid carcinoma",
       "Ablation of residual functioning thyroid tissue after total or partial thyroidectomy"

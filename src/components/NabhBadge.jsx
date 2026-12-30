@@ -12,7 +12,7 @@ const NabhBadge = () => {
             >
                 <div className="nabh-pulse"></div>
                 <img 
-                    src="/nabh.png" 
+                    src="/nabh.webp" 
                     alt="NABH Accredited - Patient Safety & Quality of Care" 
                     className="nabh-icon"
                 />

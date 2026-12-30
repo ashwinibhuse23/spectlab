@@ -44,7 +44,7 @@ export default function AboutPage() {
             with Care, Compassion and Conviction
           </>
         }
-        image="/Images/aboutHero.png"
+        image="/Images/aboutHero.webp"
         bgPosition="center 40%"
         titleClassName="text-[28px] sm:text-[34px] md:text-[44px] lg:text-[52px]"
         pb="pb-4 sm:pb-6 lg:pb-7"
@@ -120,7 +120,7 @@ export default function AboutPage() {
               </svg>
             ),
             pointsEn: [
-              'To upgrade quality of equipments from time to time.',
+              'To upgrade quality of equipment from time to time.',
               'To create motivational working environment for team members.',
               'To provide best possible standards of care to patients in the field of Nuclear Medicine.',
             ],
@@ -283,7 +283,7 @@ export default function AboutPage() {
                 className="block relative rounded-[1.5rem] overflow-hidden w-full max-w-[560px] shadow-[0_20px_50px_-20px_rgba(14,26,107,0.22)] border-[1.5px] border-[#0e1a6b]/10 group transition-transform duration-300 hover:scale-[1.02]"
               >
                 <img
-                  src={process.env.PUBLIC_URL + '/aboutthumbnail.png'}
+                  src={process.env.PUBLIC_URL + '/aboutthumbnail.webp'}
                   alt="About SPECT LAB"
                   className="w-full h-auto object-cover"
                 />
@@ -463,7 +463,7 @@ export default function AboutPage() {
                   style={{ background: 'linear-gradient(160deg, #e8ecf5 0%, #d0d8ee 100%)' }}
                 >
                   <img
-                    src="/kiran.png"
+                    src="/kiran.webp"
                     alt="Kiran Ayre"
                     className="absolute inset-0 w-full h-full object-cover object-top"
                   />
@@ -520,7 +520,7 @@ export default function AboutPage() {
                 style={{ background: 'linear-gradient(160deg, #e8ecf5 0%, #d0d8ee 100%)' }}
               >
                 <img
-                  src="/shilendra.png"
+                  src="/shilendra.webp"
                   alt="Dr. Shailendra Savale"
                   className="absolute inset-0 w-full h-full object-cover object-center"
                 />
@@ -575,7 +575,7 @@ export default function AboutPage() {
                 style={{ background: 'linear-gradient(160deg, #e8ecf5 0%, #d0d8ee 100%)' }}
               >
                 <img
-                  src="/swara.png"
+                  src="/swara.webp"
                   alt="Dr. Swaragandha Jadhav"
                   className="absolute inset-0 w-full h-full object-cover object-top"
                 />

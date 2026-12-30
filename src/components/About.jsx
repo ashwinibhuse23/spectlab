@@ -55,7 +55,7 @@ export default function About() {
               className="block relative rounded-2xl overflow-hidden w-full shadow-xl group transition-transform duration-300 hover:scale-[1.02]"
             >
               <img 
-                src={process.env.PUBLIC_URL + '/aboutthumbnail.png'} 
+                src={process.env.PUBLIC_URL + '/aboutthumbnail.webp'} 
                 alt="About SPECT LAB"
                 className="w-full h-auto object-cover"
               />

@@ -90,7 +90,7 @@ export default function ScansPage() {
       <PageHeader
         title={lang === 'mr' ? 'न्यूक्लियर मेडिसिन स्कॅन्स' : 'Nuclear Medicine Scans'}
         subtitle={lang === 'mr' ? 'आमच्या सर्व प्रगत इमेजिंग आणि टार्गेटेड थेरपी सेवांची संपूर्ण माहिती व पूर्वतयारी.' : 'Explore our comprehensive range of specialized imaging and therapy services.'}
-        image="/Images/servicesHero.png"
+        image="/Images/servicesHero.webp"
       />
 
       <div className="bg-[#f3f1fb] min-h-screen py-10 lg:py-14">
@@ -273,10 +273,11 @@ export default function ScansPage() {
                           <p className="text-white/70 text-[12.5px] mb-4">
                             {currentLang === 'mr'
                               ? `स्पेक्ट लॅबमध्ये ${title} साठी आजच आपली अपॉइंटमेंट बुक करा.`
-                              : `Book your appointment for ${scan.title} at Spectlabs today.`}
+                              : `Book your appointment for ${scan.title} at SPECTLAB today.`}
                           </p>
                           <Link
                             to="/appointment"
+                            state={{ selectedTest: scan.title }}
                             className="inline-flex items-center justify-center gap-2 w-full bg-[#3b7a24] text-white text-[13px] font-display font-bold py-2.5 px-4 rounded-lg hover:bg-white hover:text-[#0b1559] transition-colors"
                           >
                             <Calendar className="w-4 h-4" />

@@ -22,7 +22,7 @@ const Logo = () => (
     <div className="h-6 sm:h-6.5 w-px bg-navy/15 shrink-0 mx-0.5 sm:mx-1" />
     <div className="flex items-center gap-1.5 bg-white/95 border border-slate-200/90 px-2 sm:px-2.5 py-1 rounded-full shadow-2xs group-hover:border-[#3b7a24]/50 transition-all shrink-0">
       <img
-        src="/nabh.png"
+        src="/nabh.webp"
         alt="NABH Accredited"
         className="h-6 w-6 sm:h-6.5 sm:w-6.5 xl:h-7 xl:w-7 object-contain shrink-0"
       />

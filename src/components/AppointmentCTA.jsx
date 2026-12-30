@@ -16,7 +16,7 @@ export default function AppointmentCTA() {
             className="relative flex justify-center lg:block"
           >
             <div className="relative rounded-[32px] overflow-hidden aspect-[3/2] w-full sm:w-full lg:w-full bg-slate-50 soft-shadow">
-              <img src={process.env.PUBLIC_URL + '/gammasymbiaevo.png'} alt="Appointment" className="w-full h-full object-cover" />
+              <img src={process.env.PUBLIC_URL + '/gammasymbiaevo.webp'} alt="Appointment" className="w-full h-full object-cover" />
             </div>
             <div className="absolute -bottom-8 -right-2 sm:right-2 lg:right-8 bg-white rounded-2xl px-6 py-5 soft-shadow flex items-center gap-4 z-10">
               <div className="w-12 h-12 rounded-full bg-[#3b7a24] text-white flex items-center justify-center">

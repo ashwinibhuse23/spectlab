@@ -1,4 +1,5 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
 import PageHeader from '../components/PageHeader';
 import {
@@ -6,6 +7,17 @@ import {
   Phone as PhoneIcon, Check, Stethoscope, Building2, BadgeCheck, ScanLine, Info, Loader2
 } from 'lucide-react';
 import { sendAppointmentEmail } from '../lib/api';
+import {
+  getTodayDateString,
+  validateAppointmentDate,
+  getAvailableTimeSlots,
+  validateAppointmentTime,
+  isTimeSlotPast,
+} from '../lib/appointmentSchedule';
+import {
+  DATA_PROTECTION_OFFICER,
+  PRIVACY_POLICY_SECTIONS,
+} from '../data/privacyPolicyData';
 import { services, petServicesList, nuclearServicesList, therapyServicesList, bookingTestsList } from '../mock';
 
 // Auto-timing per test — displayed automatically when test is selected (from official schedule)
@@ -76,8 +88,8 @@ const testTimings = {
   'Colloid Liver Scan': '1 Hr',
   'COLLOID LIVER SCAN': '1 Hr',
 
-  // #18 HEPATOBILLARY SCAN (HIDA)
-  'HEPATOBILLARY SCAN (HIDA)': '2 days',
+  // #18 HEPATOBILIARY SCAN (HIDA)
+  'HEPATOBILIARY SCAN (HIDA)': '2 days',
   'HIDA Scan': '2 days',
 
   // #19 MECKEL'S SCAN
@@ -97,8 +109,8 @@ const testTimings = {
   'BRAIN SPECT': '5–6 days',
   'BRAIN SPECT (EPILEPSY / ALZEIMERS)': '5–6 days',
 
-  // #23 GASTRIC EMPTING
-  'GASTRIC EMPTING': '1–2 days',
+  // #23 GASTRIC EMPTYING
+  'GASTRIC EMPTYING': '1–2 days',
   'Gastric Emptying Scan': '1–2 days',
 
   // #24 G.E. REFLUX / MILK SCAN
@@ -129,9 +141,9 @@ const testTimings = {
   'LYMPHOSCINTIGRAPHY': '5 Hrs',
   'Lymphoscintigraphy': '5 Hrs',
 
-  // #31 DACROSCINTIGRAPHY
-  'DACROSCINTIGRAPHY': '4 Hrs',
-  'Dacroscintigraphy': '4 Hrs',
+  // #31 DACRYOSCINTIGRAPHY
+  'DACRYOSCINTIGRAPHY': '4 Hrs',
+  'Dacryoscintigraphy': '4 Hrs',
 
   // #32 Colonic Transit Time
   'Colonic Transit Time': '5–6 days',
@@ -180,8 +192,8 @@ const testTimings = {
   'PENTIXAFOR PET SCAN': '2–3 Hrs',
   'Pentixafor PET Scan': '2–3 Hrs',
 
-  // #42 TRIVEHXEXIN
-  'TRIVEHXEXIN': '2–3 Hrs',
+  // #42 TRIVEHEXIN
+  'TRIVEHEXIN': '2–3 Hrs',
   'Trivehexin': '2–3 Hrs',
   'Trivehexin PET CT Scan': '2–3 Hrs',
 
@@ -532,8 +544,8 @@ const testPrices = {
   'Colloid Liver Scan': { regular: 6000, extra: 6000, skip: 8500 },
   'COLLOID LIVER SCAN': { regular: 6000, extra: 6000, skip: 8500 },
 
-  // #18 HEPATOBILLARY SCAN (HIDA): 6,000
-  'HEPATOBILLARY SCAN (HIDA)': { regular: 6000, extra: 6000, skip: 8500 },
+  // #18 HEPATOBILIARY SCAN (HIDA): 6,000
+  'HEPATOBILIARY SCAN (HIDA)': { regular: 6000, extra: 6000, skip: 8500 },
   'HIDA Scan': { regular: 6000, extra: 6000, skip: 8500 },
 
   // #19 MECKEL'S SCAN: 6,000
@@ -553,8 +565,8 @@ const testPrices = {
   'BRAIN SPECT': { regular: 5000, extra: 5000, skip: 7000 },
   'BRAIN SPECT (EPILEPSY / ALZEIMERS)': { regular: 5000, extra: 5000, skip: 7000 },
 
-  // #23 GASTRIC EMPTING: 6,000
-  'GASTRIC EMPTING': { regular: 6000, extra: 6000, skip: 8500 },
+  // #23 GASTRIC EMPTYING: 6,000
+  'GASTRIC EMPTYING': { regular: 6000, extra: 6000, skip: 8500 },
   'Gastric Emptying Scan': { regular: 6000, extra: 6000, skip: 8500 },
 
   // #24 G.E. REFLUX / MILK SCAN: 6,000
@@ -585,17 +597,17 @@ const testPrices = {
   'LYMPHOSCINTIGRAPHY': { regular: 10000, extra: 10000, skip: 14000 },
   'Lymphoscintigraphy': { regular: 10000, extra: 10000, skip: 14000 },
 
-  // #31 DACROSCINTIGRAPHY: 6,000
-  'DACROSCINTIGRAPHY': { regular: 6000, extra: 6000, skip: 8500 },
-  'Dacroscintigraphy': { regular: 6000, extra: 6000, skip: 8500 },
+  // #31 DACRYOSCINTIGRAPHY: 6,000
+  'DACRYOSCINTIGRAPHY': { regular: 6000, extra: 6000, skip: 8500 },
+  'Dacryoscintigraphy': { regular: 6000, extra: 6000, skip: 8500 },
 
   // #32 Colonic Transit Time: 10,000
   'Colonic Transit Time': { regular: 10000, extra: 10000, skip: 14000 },
   'COLONIC TRANSIT TIME': { regular: 10000, extra: 10000, skip: 14000 },
 
   // #33 FDG Whole Body Pet: 16000 - 21000
-  'FDG Whole Body Pet': { regular: 16000, extra: 16000, skip: 21000 },
-  'FDG Whole Body PET': { regular: 16000, extra: 16000, skip: 21000 },
+  'FDG Whole Body Pet': { regular: 16000, extra: 16000, skip: 21000, displayPrice: '₹16,000 – ₹21,000' },
+  'FDG Whole Body PET': { regular: 16000, extra: 16000, skip: 21000, displayPrice: '₹16,000 – ₹21,000' },
   'PET-CT IMAGING (FDG)': { regular: 16000, extra: 16000, skip: 21000 },
   'PET-CT Imaging Procedure (FDG)': { regular: 16000, extra: 16000, skip: 21000 },
   'F-18 FDG PET CT Scan': { regular: 16000, extra: 16000, skip: 21000 },
@@ -636,8 +648,8 @@ const testPrices = {
   'PENTIXAFOR PET SCAN': { regular: 25000, extra: 25000, skip: 30000 },
   'Pentixafor PET Scan': { regular: 25000, extra: 25000, skip: 30000 },
 
-  // #42 TRIVEHXEXIN: 25,000
-  'TRIVEHXEXIN': { regular: 25000, extra: 25000, skip: 30000 },
+  // #42 TRIVEHEXIN: 25,000
+  'TRIVEHEXIN': { regular: 25000, extra: 25000, skip: 30000 },
   'Trivehexin': { regular: 25000, extra: 25000, skip: 30000 },
   'Trivehexin PET CT Scan': { regular: 25000, extra: 25000, skip: 30000 },
 
@@ -685,7 +697,63 @@ const getTestPrice = (testName) => {
   return defaultPrice;
 };
 
+const SCAN_TO_BOOKING_TEST = {
+  'PET-CT IMAGING (FDG)': 'PET-CT IMAGING (FDG)',
+  'GALLIUM-68 PSMA SCAN': 'GA 68 PSMA Scan',
+  'GALLIUM-68 OCTREOTIDE / DOTA / SOMATOSTATIN SCAN': 'GA 68 Dota Scan (By Appointment)',
+  'F-18 FDG PET CT SCAN': 'FDG Whole Body Pet',
+  'GA68 PSMA PET CT SCAN': 'GA 68 PSMA Scan',
+  'GA68 DOTA PET CT SCAN': 'GA 68 Dota Scan (By Appointment)',
+  'CARDIAC PET SCAN': 'Cardiac Pet',
+  'FAPI PET CT SCAN': 'FAPI PET Scan',
+  'F-18 FDOPA PET CT SCAN': 'FLUORODOPA',
+  'TRIVEHEXIN PET CT SCAN': 'TRIVEHXEXIN',
+  'EXENDIN PET CT SCAN': 'EXENDIN',
+  'FUSION PET MRI': 'PET-CT IMAGING (FDG)',
+  'BONE SCAN': 'BONE SCAN',
+  'BRAIN SPECT (CEREBRAL PERFUSION SCAN)': 'BRAIN SPECT',
+  'POST CAPTOPRIL RENOGRAM (SUSPECTED RENAL ART. STENOSIS)': 'CAPTOPRIL RENAL SCAN',
+  'COLLOID LIVER SCAN': 'LIVER COLLOID SCAN',
+  'DIRECT CYSTOGRAM': 'VUR STUDY / MCU',
+  'DMSA RENAL SCAN (CORTICAL FUNCTION)': 'DMSA RENAL',
+  'DTPA RENOGRAM (GLOMERULAR FUNCTION) / EC (MAG-3) RENOGRAM (GLOM+ TUBULAR FUNCTION)': 'DTPA RENAL SCAN',
+  'HEPATOBILIARY SCINTIGRAPHY (HIDA SCAN)': 'HEPATOBILLARY SCAN (HIDA)',
+  "MECKEL'S DIVERTICULUM IMAGING": "MECKEL'S SCAN",
+  'MIBG SCAN': 'MIBG (conditions apply)',
+  'MILK SCAN (GE REFLUX)': 'G.E. REFLUX / MILK SCAN',
+  'MUGA SCAN': 'MUGA',
+  'PARATHYROID SCAN': 'PARATHYROID SCAN',
+  'HIGH DOSE RADIOIODINE THERAPY': 'RADIO-IODINE ABLATION 100 mCi',
+  'LOW DOSE RADIOIODINE THERAPY': 'RADIO-IODINE ABLATION 10 mCi',
+  'LU-177 PSMA RADIOLIGAND THERAPY': 'GA 68 PSMA Scan',
+  'LU-177 DOTATATE PEPTIDE RADIO RECEPTOR THERAPY (PRRT)': 'GA 68 Dota Scan (By Appointment)',
+  'MIBG THERAPY': 'MIBG (conditions apply)',
+  'RBC BLOOD POOL SCAN / GI BLEED SCAN': 'GI BLEED SCAN / RBC SCAN',
+  'STRESS & REST MYOCARDIAL PERFUSION IMAGING (THALLIUM SCAN)': 'THALLIUM SCAN',
+  'THYROID SCAN': 'THYROID SCAN',
+  'I-131 WHOLE BODY SCAN': 'IODINE SCAN',
+};
+
+const resolveBookingTestName = (rawName) => {
+  if (!rawName) return '';
+  const trimmed = rawName.trim();
+  const exact = bookingTestsList.find((t) => t.toLowerCase() === trimmed.toLowerCase());
+  if (exact) return exact;
+
+  const upper = trimmed.toUpperCase();
+  if (SCAN_TO_BOOKING_TEST[upper]) return SCAN_TO_BOOKING_TEST[upper];
+
+  const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const normRaw = norm(trimmed);
+  const partial = bookingTestsList.find((t) => {
+    const nt = norm(t);
+    return nt.includes(normRaw) || normRaw.includes(nt);
+  });
+  return partial || '';
+};
+
 export default function AppointmentPage() {
+  const location = useLocation();
   const [form, setForm] = useState({
     name: '', email: '', phone: '', date: '', time: '', Tests: '', chargeType: '', message: '', agree: false,
   });
@@ -709,17 +777,29 @@ export default function AppointmentPage() {
   const [statusMsg, setStatusMsg] = useState({ type: '', text: '' });
   const [errors, setErrors] = useState({});
 
+  useEffect(() => {
+    const incoming = location.state?.selectedTest;
+    if (incoming) {
+      const matched = resolveBookingTestName(incoming);
+      if (matched) {
+        const timing = getTestTiming(matched);
+        setTests(matched);
+        setTestTime(timing);
+        setChargeType('extra');
+        setForm((prev) => ({
+          ...prev,
+          Tests: matched,
+          time: timing,
+          chargeType: 'extra',
+        }));
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [location.state]);
+
   const morningOnlyTests = ['PET-CT IMAGING (FDG)', 'PET-CT Imaging Procedure (FDG)'];
   const isMorningOnlyTest = morningOnlyTests.includes(tests || form.Tests);
-  const availableTimeSlots = isMorningOnlyTest
-    ? ['07:00 AM', '07:30 AM', '08:00 AM', '08:30 AM', '09:00 AM', '09:30 AM', '10:00 AM']
-    : [
-        '07:00 AM', '07:30 AM', '08:00 AM', '08:30 AM', '09:00 AM', '09:30 AM',
-        '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM', '12:00 PM', '12:30 PM',
-        '01:00 PM', '01:30 PM', '02:00 PM', '02:30 PM', '03:00 PM', '03:30 PM',
-        '04:00 PM', '04:30 PM', '05:00 PM', '05:30 PM', '06:00 PM', '06:30 PM',
-        '07:00 PM',
-      ];
+  const availableTimeSlots = getAvailableTimeSlots(date, isMorningOnlyTest);
 
   const validateField = (field, val) => {
     let err = '';
@@ -739,13 +819,9 @@ export default function AppointmentPage() {
     } else if (field === 'tests') {
       if (!val) err = 'Please select a test.';
     } else if (field === 'date') {
-      if (!val) err = 'Please select an appointment date.';
+      err = validateAppointmentDate(val);
     } else if (field === 'preferredTime') {
-      if (!val) {
-        err = isMorningOnlyTest
-          ? 'Please select a preferred time (7:00 AM – 10:00 AM).'
-          : 'Please select a preferred time (7:00 AM – 7:00 PM).';
-      }
+      err = validateAppointmentTime(date, val, isMorningOnlyTest);
     }
     return err;
   };
@@ -869,52 +945,52 @@ export default function AppointmentPage() {
         title="Book Your Appointment"
         subtitle="Care Without the Wait"
         breadcrumbs={[{ label: 'Appointment' }]}
-        image="/Images/servicesHero.png"
+        image="/Images/servicesHero.webp"
       />
 
-      <section className="py-3 md:py-6 lg:py-10">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-5 gap-6 lg:gap-10">
+      <section className="py-5 sm:py-6 lg:py-10 overflow-x-hidden">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10">
 
-          {/* ── Left info panel ── */}
-          <div className="hidden lg:block lg:col-span-2 space-y-6">
-            <div className="bg-white rounded-3xl p-8 text-navy border border-slate-100">
-              <h3 className="font-display font-extrabold text-xl mb-4 text-navy">
+          {/* ── Left info panel (below form on mobile/tablet, left column on desktop) ── */}
+          <div className="order-2 lg:order-1 lg:col-span-2 space-y-5 lg:space-y-6 min-w-0">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-8 text-navy border border-slate-100">
+              <h3 className="font-display font-extrabold text-lg sm:text-xl mb-4 text-navy">
                 Why book with SPECT LAB?
               </h3>
-              <ul className="space-y-3.5">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
                 {[
-                  { img: '/Board.png', t: 'Board-Certified Specialists', d: 'Access top doctors across 20+ specialties.' },
-                  { img: '/SameDay.png', t: 'Same-Day Diagnostics', d: 'Imaging and lab work scheduled in one visit.' },
-                  { img: '/Standalone.png', t: 'Standalone Diagnostic Center', d: 'Advanced diagnostic and imaging services under one roof.' },
-                  { img: '/nabhlogo.png', t: 'National Accreditation Board for Hospitals & Healthcare Providers (NABH)', d: 'NABH accredited for quality, safety, and patient-centered care.' },
+                  { img: '/Board.webp', t: 'Board-Certified Specialists', d: 'Access top doctors across 20+ specialties.' },
+                  { img: '/SameDay.webp', t: 'Same-Day Diagnostics', d: 'Imaging and lab work scheduled in one visit.' },
+                  { img: '/Standalone.webp', t: 'Standalone Diagnostic Center', d: 'Advanced diagnostic and imaging services under one roof.' },
+                  { img: '/nabhlogo.webp', t: 'National Accreditation Board for Hospitals & Healthcare Providers (NABH)', d: 'NABH accredited for quality, safety, and patient-centered care.' },
 
                 ].map(({ img, t, d }) => (
-                  <li key={t} className="flex gap-4 items-center bg-[#f8f7fd] p-3.5 rounded-2xl border border-slate-100 hover:border-[#3b7a24]/30 hover:shadow-md transition-all duration-300 group">
-                    <span className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-2xl bg-white flex items-center justify-center p-2 border border-slate-200/60 shadow-xs group-hover:scale-105 transition-transform duration-300">
+                  <li key={t} className="flex gap-3 sm:gap-4 items-center bg-[#f8f7fd] p-3 sm:p-3.5 rounded-2xl border border-slate-100 hover:border-[#3b7a24]/30 hover:shadow-md transition-all duration-300 group">
+                    <span className="w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 shrink-0 rounded-2xl bg-white flex items-center justify-center p-2 border border-slate-200/60 shadow-xs group-hover:scale-105 transition-transform duration-300">
                       <img src={process.env.PUBLIC_URL + img} alt={t} className="w-full h-full object-contain" />
                     </span>
-                    <div className="flex-1">
-                      <div className="font-display font-extrabold text-[15px] text-[#0e1a6b] leading-snug group-hover:text-[#3b7a24] transition-colors">{t}</div>
-                      <div className="text-[#0e1a6b]/70 text-[12.5px] mt-1 leading-relaxed">{d}</div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-display font-extrabold text-[13.5px] sm:text-[14.5px] lg:text-[15px] text-[#0e1a6b] leading-snug group-hover:text-[#3b7a24] transition-colors">{t}</div>
+                      <div className="text-[#0e1a6b]/70 text-xs lg:text-[12.5px] mt-1 leading-relaxed">{d}</div>
                     </div>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="bg-white rounded-3xl p-8 soft-shadow">
-              <h4 className="font-display font-bold text-navy text-base mb-3">Need help right now?</h4>
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-8 soft-shadow">
+              <h4 className="font-display font-bold text-navy text-base mb-2.5 lg:mb-3">Need help right now?</h4>
               <p className="text-navy/70 text-xs mb-4">
                 Our care navigators can answer questions and help you choose the right provider.
               </p>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 sm:gap-6 lg:gap-3">
                 {['+91-9527070000', '+91-8975758509'].map((num) => (
                   <a
                     key={num}
                     href={`tel:${num.replace(/-/g, '')}`}
                     className="group inline-flex items-center gap-3 text-[#0e1a6b] hover:text-emerald-500 font-display font-bold text-sm py-1.5 transition-colors duration-200"
                   >
-                    <PhoneIcon className="w-4 h-4 group-hover:text-emerald-500 transition-colors duration-200" /> {num}
+                    <PhoneIcon className="w-4 h-4 group-hover:text-emerald-500 transition-colors duration-200 shrink-0" /> {num}
                   </a>
                 ))}
               </div>
@@ -922,7 +998,7 @@ export default function AppointmentPage() {
           </div>
 
           {/* ── Booking form ── */}
-          <form onSubmit={handleSubmit} noValidate className="col-span-1 lg:col-span-3 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 lg:p-10 soft-shadow flex flex-col h-fit self-start">
+          <form onSubmit={handleSubmit} noValidate className="order-1 lg:order-2 col-span-1 lg:col-span-3 w-full min-w-0 bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 lg:p-10 soft-shadow flex flex-col h-fit self-start">
             <h2 className="font-display font-extrabold text-navy text-xl sm:text-2xl lg:text-3xl mb-1">
               Patient information
             </h2>
@@ -996,7 +1072,7 @@ export default function AppointmentPage() {
                 {errors.phone && <span className="text-red-500 text-[11px] ml-4 mt-1 block font-medium">{errors.phone}</span>}
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <div className="relative">
                   <select
                     value={tests || form.Tests}
@@ -1017,7 +1093,7 @@ export default function AppointmentPage() {
                       if (errors.tests) setErrors(prev => ({ ...prev, tests: validateField('tests', selectedTest) }));
                     }}
                     onBlur={() => setErrors(prev => ({ ...prev, tests: validateField('tests', tests || form.Tests) }))}
-                    className={`appearance-none w-full bg-[#f3f1fb] rounded-full px-4 py-3 outline-none text-xs text-[#0e1a6b] font-medium transition-all ${errors.tests ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
+                    className={`appearance-none w-full bg-[#f3f1fb] rounded-full pl-4 pr-9 py-3 outline-none text-xs text-[#0e1a6b] font-medium truncate transition-all ${errors.tests ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
                       }`}
                   >
                     <option value="">Select Test *</option>
@@ -1040,12 +1116,25 @@ export default function AppointmentPage() {
                   <Calendar className="w-3.5 h-3.5 absolute left-4 top-1/2 -translate-y-1/2 text-navy/40 pointer-events-none" />
                   <input
                     type="date"
-                    min={new Date().toLocaleDateString('en-CA')}
+                    min={getTodayDateString()}
                     value={date}
                     onChange={(e) => {
                       const val = e.target.value;
+                      const dateErr = validateAppointmentDate(val);
+                      if (dateErr) {
+                        setDate('');
+                        setErrors(prev => ({ ...prev, date: dateErr }));
+                        return;
+                      }
                       setDate(val);
-                      if (errors.date) setErrors(prev => ({ ...prev, date: validateField('date', val) }));
+                      setErrors(prev => ({ ...prev, date: '' }));
+                      if (preferredTime && isTimeSlotPast(val, preferredTime)) {
+                        setPreferredTime('');
+                        setErrors(prev => ({
+                          ...prev,
+                          preferredTime: 'Selected time has already passed today. Please pick an upcoming slot.',
+                        }));
+                      }
                     }}
                     onBlur={() => setErrors(prev => ({ ...prev, date: validateField('date', date) }))}
                     className={`w-full bg-[#f3f1fb] rounded-full pl-10 pr-4 py-3 outline-none text-xs transition-all ${errors.date ? 'border border-red-500 ring-1 ring-red-500/30' : 'focus:ring-2 focus:ring-mint/40'
@@ -1086,9 +1175,11 @@ export default function AppointmentPage() {
                   }`}
                 >
                   <option value="">
-                    {isMorningOnlyTest
-                      ? 'Select Preferred Time (7:00 AM – 10:00 AM) *'
-                      : 'Select Preferred Time (7:00 AM – 7:00 PM) *'}
+                    {availableTimeSlots.length === 0
+                      ? 'No slots remaining today — please select another date'
+                      : isMorningOnlyTest
+                        ? 'Select Preferred Time (7:00 AM – 10:00 AM) *'
+                        : 'Select Preferred Time (7:00 AM – 7:00 PM) *'}
                   </option>
                   {availableTimeSlots.map((slot) => (
                     <option key={slot} value={slot}>
@@ -1113,27 +1204,21 @@ export default function AppointmentPage() {
               </div>
             )}
 
-            {/* ── Standard Test Fee & Report Delivery Card ── */}
+            {/* ── Standard Test Fee Card ── */}
             {(form.Tests || tests) && (
               <div className="mb-4 rounded-2xl border border-[#3b7a24]/25 bg-gradient-to-r from-[#f4fbf1] via-white to-[#f8fbff] px-4 py-3.5 sm:px-5 sm:py-4 shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-start sm:items-center gap-3.5">
+                  <div className="flex items-center gap-3.5">
                     <div className="w-10 h-10 rounded-xl bg-[#3b7a24]/10 text-[#3b7a24] flex items-center justify-center shrink-0">
                       <BadgeCheck className="w-5 h-5" />
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-display font-bold text-[#0e1a6b] text-sm">
-                          Standard Test Fee
-                        </span>
-                        <span className="px-2 py-0.5 rounded-full bg-[#3b7a24]/10 text-[#3b7a24] font-display font-bold text-[10px] uppercase tracking-wider">
-                          Regular
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs text-navy/70">
-                        <span className="font-semibold text-navy">Report Delivery:</span> Same day between{' '}
-                        <span className="font-semibold text-[#0e1a6b]">6:00 PM – 7:00 PM</span>.
-                      </p>
+                    <div className="flex items-center gap-2">
+                      <span className="font-display font-bold text-[#0e1a6b] text-sm">
+                        Standard Test Fee
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-[#3b7a24]/10 text-[#3b7a24] font-display font-bold text-[10px] uppercase tracking-wider">
+                        Regular
+                      </span>
                     </div>
                   </div>
 
@@ -1141,8 +1226,8 @@ export default function AppointmentPage() {
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-navy/50 sm:mb-0.5">
                       Total Fee
                     </span>
-                    <span className="font-display font-extrabold text-xl sm:text-2xl text-[#3b7a24] tracking-tight">
-                      ₹{getTestPrice(form.Tests || tests).extra.toLocaleString()}
+                    <span className="font-display font-extrabold text-lg sm:text-2xl text-[#3b7a24] tracking-tight">
+                      {getTestPrice(form.Tests || tests).displayPrice || `₹${getTestPrice(form.Tests || tests).extra.toLocaleString()}`}
                     </span>
                   </div>
                 </div>
@@ -1223,8 +1308,8 @@ export default function AppointmentPage() {
             {showPolicy && (
               <div className="mt-4 rounded-2xl border border-slate-200 bg-white overflow-hidden">
                 {/* Panel header */}
-                <div className="px-6 pt-6 pb-3 border-b border-slate-100">
-                  <h3 className="font-display font-extrabold text-navy text-lg mb-1">Privacy Policy</h3>
+                <div className="px-4 pt-4 pb-2.5 sm:px-6 sm:pt-6 sm:pb-3 border-b border-slate-100">
+                  <h3 className="font-display font-extrabold text-navy text-base sm:text-lg mb-1">Privacy Policy</h3>
                   <p className="text-navy/55 text-xs">
                     Please read the following privacy policy carefully before submitting the form.
                   </p>
@@ -1234,62 +1319,50 @@ export default function AppointmentPage() {
                 <div
                   ref={scrollRef}
                   onScroll={handleScroll}
-                  className="overflow-y-auto bg-[#f8f7fd] mx-3 my-3 sm:mx-4 sm:my-4 rounded-xl border border-slate-200"
-                  style={{ height: 'min(260px, 40vh)' }}
+                  className="overflow-y-auto bg-[#f8f7fd] mx-3 my-3 sm:mx-4 sm:my-4 rounded-xl border border-slate-200 h-[min(260px,40vh)]"
                 >
                   <div className="p-5 space-y-5 text-navy/75 text-xs leading-relaxed">
-                    <div>
-                      <h4 className="font-bold text-navy mb-1">1. Introduction</h4>
-                      <p>We value your privacy and are committed to protecting your personal data. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website and services.</p>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-navy mb-1">2. Information We Collect</h4>
-                      <p>We may collect personal information that you voluntarily provide to us, including but not limited to your name, email address, phone number, and other contact details.</p>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-navy mb-1">3. How We Use Your Information</h4>
-                      <p>We use the information we collect to provide, maintain, and improve our services, communicate with you, and ensure the security of our platform.</p>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-navy mb-1">4. Data Security</h4>
-                      <p>We implement appropriate technical and organizational measures to protect your personal data from unauthorized access, alteration, disclosure, or destruction.</p>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-navy mb-1">5. Your Rights</h4>
-                      <p>You have the right to access, update, or delete your personal information. You may also object to or restrict certain processing of your data.</p>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-navy mb-1">6. Changes to This Policy</h4>
-                      <p>We may update this Privacy Policy from time to time. We will notify you of any significant changes by posting the new policy on our website and updating the effective date.</p>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-navy mb-1">7. Contact Us</h4>
-                      <p>If you have any questions about this Privacy Policy, please contact us at <span className="text-[#0e1a6b] font-medium">privacy@spectlab.in</span>.</p>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-navy mb-1">8. Consent to Be Contacted</h4>
-                      <p>By booking an appointment, you consent to being contacted by our team via email, phone, or SMS regarding your appointment, test results, and health-related communications from SPECT LAB.</p>
+                    {PRIVACY_POLICY_SECTIONS.map(({ number, title, content }) => (
+                      <div key={number}>
+                        <h4 className="font-bold text-navy mb-1">
+                          {number}. {title}
+                        </h4>
+                        <p>{content}</p>
+                      </div>
+                    ))}
+                    <div className="pt-3 border-t border-slate-200">
+                      <h4 className="font-bold text-navy mb-1">
+                        {DATA_PROTECTION_OFFICER.role}: {DATA_PROTECTION_OFFICER.name}
+                      </h4>
+                      <p>
+                        Email:{' '}
+                        <span className="text-[#0e1a6b] font-medium">{DATA_PROTECTION_OFFICER.email}</span>
+                        {' / '}
+                        <span className="text-[#0e1a6b] font-medium">{DATA_PROTECTION_OFFICER.privacyEmail}</span>
+                        {' | '}Phone:{' '}
+                        <span className="text-[#0e1a6b] font-medium">{DATA_PROTECTION_OFFICER.phone}</span>
+                      </p>
                     </div>
                   </div>
                 </div>
 
                 {/* Scroll hint */}
                 {!scrolledToBottom && (
-                  <div className="flex items-center gap-2 text-navy/45 text-xs px-6 pb-3">
+                  <div className="flex items-center gap-2 text-navy/45 text-xs px-4 sm:px-6 pb-3">
                     <Info className="w-4 h-4 shrink-0 text-[#0e1a6b]/50" />
                     Please scroll to the bottom to enable the checkbox.
                   </div>
                 )}
 
                 {/* Inner agree checkbox + submit */}
-                <div className="px-6 pb-6 pt-2 space-y-4">
+                <div className="px-4 pb-5 pt-2 sm:px-6 sm:pb-6 space-y-4">
                   <label
-                    className={`flex items-center gap-3 text-xs select-none ${scrolledToBottom ? 'cursor-pointer text-navy/80' : 'cursor-not-allowed text-navy/30'
+                    className={`flex items-start sm:items-center gap-3 text-xs select-none ${scrolledToBottom ? 'cursor-pointer text-navy/80' : 'cursor-not-allowed text-navy/30'
                       }`}
                     onClick={() => scrolledToBottom && setInnerAgree((v) => !v)}
                   >
                     <span
-                      className={`w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 transition-all duration-200 ${innerAgree
+                      className={`w-5 h-5 mt-0.5 sm:mt-0 rounded border-2 flex items-center justify-center shrink-0 transition-all duration-200 ${innerAgree
                         ? 'bg-[#0e1a6b] border-[#0e1a6b]'
                         : scrolledToBottom
                           ? 'border-slate-400 bg-white'
@@ -1298,9 +1371,11 @@ export default function AppointmentPage() {
                     >
                       {innerAgree && <Check className="w-3 h-3 text-white" />}
                     </span>
-                    I have read and agree to the{' '}
-                    <span className="text-[#0e1a6b] font-semibold">Privacy Policy</span>{' '}
-                    and consent to be contacted.
+                    <span className="leading-relaxed">
+                      I have read and agree to the{' '}
+                      <span className="text-[#0e1a6b] font-semibold">Privacy Policy</span>{' '}
+                      and consent to be contacted.
+                    </span>
                   </label>
 
                   <div className="flex justify-start">
@@ -1338,7 +1413,7 @@ export default function AppointmentPage() {
                 type="submit"
                 disabled={loading}
                 aria-label="Book Appointment"
-                className="group inline-flex items-center gap-3 font-display font-bold pl-6 pr-2 py-2 rounded-full bg-[#3b7a24] hover:bg-[#2e621c] text-white shadow-md shadow-[#3b7a24]/25 transition-all duration-200 cursor-pointer active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="group w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-3 font-display font-bold pl-6 pr-2 py-2 rounded-full bg-[#3b7a24] hover:bg-[#2e621c] text-white shadow-md shadow-[#3b7a24]/25 transition-all duration-200 cursor-pointer active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>Sending request...</>

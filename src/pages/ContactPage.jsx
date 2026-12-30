@@ -12,7 +12,7 @@ export default function ContactPage() {
         keywords="contact Spect lab Nuclear Medicine Services, Bavdhan Pune diagnostic center, nuclear medicine contact number, address, map location, directions"
         canonical="/contact"
       />
-      <PageHeader title="Get in Touch" subtitle="We'd Love to Hear from You" breadcrumbs={[{ label: 'Contact' }]} image="/Images/contactHero.png" />
+      <PageHeader title="Get in Touch" subtitle="We'd Love to Hear from You" breadcrumbs={[{ label: 'Contact' }]} image="/Images/contactHero.webp" />
       <Contact />
       <section className="pb-24 bg-[#f3f1fb]">
         <div className="max-w-[1400px] mx-auto px-4 lg:px-8">
